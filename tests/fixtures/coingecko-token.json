@@ -1,0 +1,16 @@
+{
+  "data": {
+    "id": "solana_So11111111111111111111111111111111111111112",
+    "type": "token",
+    "attributes": {
+      "address": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "decimals": 9,
+      "price_usd": "123.456",
+      "volume_usd": {
+        "h24": "1000000.5"
+      }
+    }
+  }
+}

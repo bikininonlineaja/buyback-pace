@@ -1,0 +1,3364 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-12T07:14:27Z",
+  "window": {
+    "startDate": "2026-11-12",
+    "endDate": "2026-12-11",
+    "closedDays": 30,
+    "timezone": "UTC"
+  },
+  "source": "CoinGecko Pro API onchain (Solana DEX pools and daily pool OHLCV)",
+  "tokens": [
+    {
+      "symbol": "ORCA",
+      "name": "Orca",
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "priceUsd": 1.0116919259,
+      "priceAsOf": "2026-12-12T07:14:27Z",
+      "pools": [
+        {
+          "address": "Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG",
+          "dex": "Orca",
+          "name": "ORCA / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 255760.03,
+              "closeUsd": 1.23577238
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 504495.5,
+              "closeUsd": 1.22902251
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 643930.13,
+              "closeUsd": 1.13995212
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 557590.94,
+              "closeUsd": 1.21030871
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 320211.71,
+              "closeUsd": 1.17056615
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 290343.65,
+              "closeUsd": 1.19156034
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 191189.75,
+              "closeUsd": 1.13175807
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 196631.98,
+              "closeUsd": 1.11420985
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 305913.99,
+              "closeUsd": 1.09167889
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 2907908.93,
+              "closeUsd": 1.19653061
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 2016738.46,
+              "closeUsd": 1.18868425
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 791698.38,
+              "closeUsd": 1.18381189
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 590459.8,
+              "closeUsd": 1.17079004
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 616141.84,
+              "closeUsd": 1.17644115
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 400788.71,
+              "closeUsd": 1.20759946
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 409532.48,
+              "closeUsd": 1.24848292
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 309263.14,
+              "closeUsd": 1.19991321
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 424836.97,
+              "closeUsd": 1.21138563
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 638684.14,
+              "closeUsd": 1.24830156
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 642537.59,
+              "closeUsd": 1.2289092
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 627984.64,
+              "closeUsd": 1.25953884
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 557172.61,
+              "closeUsd": 1.21461667
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 998818.04,
+              "closeUsd": 1.02971867
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 512553.72,
+              "closeUsd": 1.04083093
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 416790.66,
+              "closeUsd": 1.08875755
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 308055.68,
+              "closeUsd": 1.04564015
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 260881.33,
+              "closeUsd": 1.05769971
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 247191.81,
+              "closeUsd": 1.03899253
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 248349.41,
+              "closeUsd": 0.99792543
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 301915.26,
+              "closeUsd": 1.0337248
+            }
+          ],
+          "volume30dUsd": 17494371.28,
+          "sharePct": 75.9475,
+          "missingDays": []
+        },
+        {
+          "address": "2p7nYbtPBgtmY69NsE8DAW6szpRJn7tQvDnqvoEWQvjY",
+          "dex": "Orca",
+          "name": "ORCA / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 27788.0,
+              "closeUsd": 1.24172105
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 63103.38,
+              "closeUsd": 1.23401445
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 71799.21,
+              "closeUsd": 1.14215443
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 55974.09,
+              "closeUsd": 1.21656193
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 29953.91,
+              "closeUsd": 1.17783653
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 36371.35,
+              "closeUsd": 1.19229922
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 23165.46,
+              "closeUsd": 1.13236718
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 33735.11,
+              "closeUsd": 1.1157609
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 54567.2,
+              "closeUsd": 1.09123402
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 278154.37,
+              "closeUsd": 1.19715652
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 134554.16,
+              "closeUsd": 1.19506442
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 57279.58,
+              "closeUsd": 1.18274602
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 45903.52,
+              "closeUsd": 1.16618281
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 66554.39,
+              "closeUsd": 1.18159955
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 30940.6,
+              "closeUsd": 1.20230101
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 30101.12,
+              "closeUsd": 1.25461665
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 21874.05,
+              "closeUsd": 1.20285287
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 29409.03,
+              "closeUsd": 1.21482293
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 46877.06,
+              "closeUsd": 1.25385241
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 39350.24,
+              "closeUsd": 1.22845801
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 49521.81,
+              "closeUsd": 1.26896459
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 110365.9,
+              "closeUsd": 1.21694178
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 120832.75,
+              "closeUsd": 1.03112341
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 133276.65,
+              "closeUsd": 1.04619991
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 48258.81,
+              "closeUsd": 1.09686921
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 36247.55,
+              "closeUsd": 1.04741225
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 25877.08,
+              "closeUsd": 1.0550699
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 41077.17,
+              "closeUsd": 1.04382824
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 25407.43,
+              "closeUsd": 1.00647542
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 33932.99,
+              "closeUsd": 1.03848332
+            }
+          ],
+          "volume30dUsd": 1802253.97,
+          "sharePct": 7.824,
+          "missingDays": []
+        },
+        {
+          "address": "2ZnVuidTHpi5WWKUwFXauYGhvdT9jRKYv5MDahtbwtYr",
+          "dex": "Orca",
+          "name": "ORCA / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 15253.77,
+              "closeUsd": 1.24167092
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 40627.67,
+              "closeUsd": 1.2216738
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 24930.98,
+              "closeUsd": 1.14298142
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 23819.73,
+              "closeUsd": 1.20755046
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 9233.88,
+              "closeUsd": 1.1798663
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 15154.14,
+              "closeUsd": 1.19171751
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 9513.74,
+              "closeUsd": 1.12608321
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 11518.43,
+              "closeUsd": 1.11533306
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 15911.36,
+              "closeUsd": 1.09724823
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 231105.47,
+              "closeUsd": 1.19827727
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 124108.3,
+              "closeUsd": 1.19482083
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 45164.13,
+              "closeUsd": 1.18703463
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 31846.59,
+              "closeUsd": 1.16622167
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 39507.4,
+              "closeUsd": 1.18259698
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 18622.12,
+              "closeUsd": 1.20909914
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 18167.2,
+              "closeUsd": 1.25280362
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 15695.22,
+              "closeUsd": 1.20115423
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 29380.45,
+              "closeUsd": 1.21045522
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 41518.8,
+              "closeUsd": 1.25213489
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 23298.43,
+              "closeUsd": 1.24363996
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 31987.36,
+              "closeUsd": 1.26968915
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 40641.7,
+              "closeUsd": 1.20923516
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 88249.56,
+              "closeUsd": 1.03081544
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 36081.87,
+              "closeUsd": 1.04441057
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 33712.25,
+              "closeUsd": 1.0949559
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 17446.47,
+              "closeUsd": 1.04984082
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 17041.88,
+              "closeUsd": 1.05672957
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 16018.52,
+              "closeUsd": 1.04262208
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 14354.9,
+              "closeUsd": 1.00518076
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 17359.27,
+              "closeUsd": 1.03740444
+            }
+          ],
+          "volume30dUsd": 1097271.59,
+          "sharePct": 4.7635,
+          "missingDays": []
+        },
+        {
+          "address": "5Z66YYYaTmmx1R4mATAGLSc8aV4Vfy5tNdJQzk1GP9RF",
+          "dex": "Orca",
+          "name": "ORCA / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 3973.69,
+              "closeUsd": 1.2399746
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 9376.22,
+              "closeUsd": 1.23165673
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 9772.31,
+              "closeUsd": 1.13876883
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 8216.53,
+              "closeUsd": 1.21117698
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 4496.26,
+              "closeUsd": 1.17343445
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 87511.74,
+              "closeUsd": 1.19212295
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 77851.62,
+              "closeUsd": 1.13152212
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 7440.52,
+              "closeUsd": 1.11380689
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 34998.09,
+              "closeUsd": 1.09178559
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 87946.08,
+              "closeUsd": 1.19419093
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 42720.22,
+              "closeUsd": 1.19116595
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 44644.06,
+              "closeUsd": 1.18331844
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 67964.54,
+              "closeUsd": 1.1666051
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 22722.68,
+              "closeUsd": 1.18008472
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 34803.61,
+              "closeUsd": 1.20105076
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 37012.61,
+              "closeUsd": 1.25491828
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 27451.74,
+              "closeUsd": 1.19948318
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 44323.64,
+              "closeUsd": 1.21389043
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 55660.06,
+              "closeUsd": 1.24891963
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 51522.02,
+              "closeUsd": 1.22690268
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 34102.76,
+              "closeUsd": 1.26117728
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 28930.35,
+              "closeUsd": 1.21723247
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 27064.61,
+              "closeUsd": 1.02705775
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 20153.13,
+              "closeUsd": 1.04206435
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 22737.88,
+              "closeUsd": 1.09427188
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 65613.8,
+              "closeUsd": 1.0492877
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 3841.42,
+              "closeUsd": 1.06063137
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 5619.58,
+              "closeUsd": 1.03972428
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 3611.26,
+              "closeUsd": 1.00580567
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 5104.14,
+              "closeUsd": 1.03236456
+            }
+          ],
+          "volume30dUsd": 977187.17,
+          "sharePct": 4.2422,
+          "missingDays": []
+        },
+        {
+          "address": "4maoSBQHBsKafpQ5onsSWE1oZWe6fhq53WDL3689Rani",
+          "dex": "Meteora",
+          "name": "ORCA / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 821.93,
+              "closeUsd": 1.24402722
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 3705.46,
+              "closeUsd": 1.23900044
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 293.69,
+              "closeUsd": 1.14444901
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 74905.76,
+              "closeUsd": 1.21755887
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 52634.5,
+              "closeUsd": 1.17906552
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 15632.37,
+              "closeUsd": 1.19114448
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 7947.67,
+              "closeUsd": 1.13290807
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 10640.19,
+              "closeUsd": 1.11400267
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 19434.94,
+              "closeUsd": 1.09106757
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 74461.67,
+              "closeUsd": 1.19592941
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 40857.33,
+              "closeUsd": 1.19116996
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 17340.04,
+              "closeUsd": 1.18865024
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 14760.17,
+              "closeUsd": 1.1674215
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 13889.59,
+              "closeUsd": 1.17875413
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 6500.77,
+              "closeUsd": 1.20544121
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 8759.61,
+              "closeUsd": 1.2544686
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 5780.25,
+              "closeUsd": 1.20064229
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 8160.6,
+              "closeUsd": 1.21745981
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 14001.09,
+              "closeUsd": 1.2522698
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 11515.33,
+              "closeUsd": 1.22768269
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 13783.51,
+              "closeUsd": 1.26210553
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 39875.72,
+              "closeUsd": 1.21525261
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 43960.43,
+              "closeUsd": 1.03038885
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 27845.01,
+              "closeUsd": 1.04924108
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 15686.22,
+              "closeUsd": 1.09594271
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 10173.62,
+              "closeUsd": 1.04664852
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 6079.1,
+              "closeUsd": 1.05533319
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 9466.55,
+              "closeUsd": 1.04266437
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 6669.69,
+              "closeUsd": 1.00167882
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 7856.91,
+              "closeUsd": 1.03470076
+            }
+          ],
+          "volume30dUsd": 583439.72,
+          "sharePct": 2.5329,
+          "missingDays": []
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-12",
+          "volumeUsd": 303597.42,
+          "closeUsd": 1.23577238
+        },
+        {
+          "date": "2026-11-13",
+          "volumeUsd": 621308.23,
+          "closeUsd": 1.22902251
+        },
+        {
+          "date": "2026-11-14",
+          "volumeUsd": 750726.32,
+          "closeUsd": 1.13995212
+        },
+        {
+          "date": "2026-11-15",
+          "volumeUsd": 720507.05,
+          "closeUsd": 1.21030871
+        },
+        {
+          "date": "2026-11-16",
+          "volumeUsd": 416530.26,
+          "closeUsd": 1.17056615
+        },
+        {
+          "date": "2026-11-17",
+          "volumeUsd": 445013.25,
+          "closeUsd": 1.19156034
+        },
+        {
+          "date": "2026-11-18",
+          "volumeUsd": 309668.24,
+          "closeUsd": 1.13175807
+        },
+        {
+          "date": "2026-11-19",
+          "volumeUsd": 259966.23,
+          "closeUsd": 1.11420985
+        },
+        {
+          "date": "2026-11-20",
+          "volumeUsd": 430825.58,
+          "closeUsd": 1.09167889
+        },
+        {
+          "date": "2026-11-21",
+          "volumeUsd": 3579576.52,
+          "closeUsd": 1.19653061
+        },
+        {
+          "date": "2026-11-22",
+          "volumeUsd": 2358978.47,
+          "closeUsd": 1.18868425
+        },
+        {
+          "date": "2026-11-23",
+          "volumeUsd": 956126.19,
+          "closeUsd": 1.18381189
+        },
+        {
+          "date": "2026-11-24",
+          "volumeUsd": 750934.62,
+          "closeUsd": 1.17079004
+        },
+        {
+          "date": "2026-11-25",
+          "volumeUsd": 758815.9,
+          "closeUsd": 1.17644115
+        },
+        {
+          "date": "2026-11-26",
+          "volumeUsd": 491655.81,
+          "closeUsd": 1.20759946
+        },
+        {
+          "date": "2026-11-27",
+          "volumeUsd": 503573.02,
+          "closeUsd": 1.24848292
+        },
+        {
+          "date": "2026-11-28",
+          "volumeUsd": 380064.4,
+          "closeUsd": 1.19991321
+        },
+        {
+          "date": "2026-11-29",
+          "volumeUsd": 536110.69,
+          "closeUsd": 1.21138563
+        },
+        {
+          "date": "2026-11-30",
+          "volumeUsd": 796741.15,
+          "closeUsd": 1.24830156
+        },
+        {
+          "date": "2026-12-01",
+          "volumeUsd": 768223.61,
+          "closeUsd": 1.2289092
+        },
+        {
+          "date": "2026-12-02",
+          "volumeUsd": 757380.08,
+          "closeUsd": 1.25953884
+        },
+        {
+          "date": "2026-12-03",
+          "volumeUsd": 776986.28,
+          "closeUsd": 1.21461667
+        },
+        {
+          "date": "2026-12-04",
+          "volumeUsd": 1278925.39,
+          "closeUsd": 1.02971867
+        },
+        {
+          "date": "2026-12-05",
+          "volumeUsd": 729910.38,
+          "closeUsd": 1.04083093
+        },
+        {
+          "date": "2026-12-06",
+          "volumeUsd": 537185.82,
+          "closeUsd": 1.08875755
+        },
+        {
+          "date": "2026-12-07",
+          "volumeUsd": 437537.12,
+          "closeUsd": 1.04564015
+        },
+        {
+          "date": "2026-12-08",
+          "volumeUsd": 313720.81,
+          "closeUsd": 1.05769971
+        },
+        {
+          "date": "2026-12-09",
+          "volumeUsd": 319373.63,
+          "closeUsd": 1.03899253
+        },
+        {
+          "date": "2026-12-10",
+          "volumeUsd": 298392.69,
+          "closeUsd": 0.99792543
+        },
+        {
+          "date": "2026-12-11",
+          "volumeUsd": 366168.57,
+          "closeUsd": 1.0337248
+        }
+      ],
+      "coverage": {
+        "closedDays": 30,
+        "daysWithVolume": 30,
+        "missingDays": [],
+        "materialPoolCount": 5,
+        "poolsConsidered": 10,
+        "materialSharePct": 95.3101
+      },
+      "reconciliation": {
+        "tokenVolume30dUsd": null,
+        "poolVolume30dUsd": 21954523.73,
+        "differencePct": null,
+        "note": "No comparable CoinGecko 30-day DEX token total was used: the onchain token record exposes h24 volume only, token OHLCV covers only the most liquid pool, and coin-level market volume mixes centralized and decentralized venues. The capture-time h24 coverage check is in provenance notes."
+      },
+      "provenance": {
+        "endpoints": [
+          "/onchain/networks/solana/tokens/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+          "/onchain/networks/solana/tokens/orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE/pools?include=base_token,quote_token,dex&page=1&sort=h24_volume_usd_desc",
+          "/onchain/networks/solana/pools/Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/2p7nYbtPBgtmY69NsE8DAW6szpRJn7tQvDnqvoEWQvjY/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/2ZnVuidTHpi5WWKUwFXauYGhvdT9jRKYv5MDahtbwtYr/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/4maoSBQHBsKafpQ5onsSWE1oZWe6fhq53WDL3689Rani/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/Ema46A5kTJCd9DYP68CpBgCTfjaA1WoKxXTtx9uHtJLu/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/4iUfim7a3ByE9tK3kBbsv14X1Mn26RHqedb2wXURHsj5/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/5Z66YYYaTmmx1R4mATAGLSc8aV4Vfy5tNdJQzk1GP9RF/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/4pLGbgRPFm1DVU75f9sFP63DcHXC5paHTBXfdqQnjR29/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/49tTgthTYLMPEqozZNyEQifqkGYxHqqDie9YxVczS3iB/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/2ntusSb3dL7LBuTys6wG9pAyB3hWvaei1oa2MucX3Pct/ohlcv/day?aggregate=1&limit=35&currency=usd&token=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&include_empty_intervals=true"
+        ],
+        "capturedAt": "2026-12-12T07:14:27Z",
+        "windowStart": "2026-11-12",
+        "windowEnd": "2026-12-11",
+        "notes": [
+          "CoinGecko onchain token record: symbol ORCA, coingecko_coin_id orca, mint orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE.",
+          "Candidates are the top pools by h24_volume_usd_desc at capture time (max 10); material pools are the smallest descending-30-day-volume set reaching >=95% of candidate 30-day volume.",
+          "sharePct is a pool's share of candidate (considered) 30-day volume, so material shares sum to materialSharePct.",
+          "OHLCV requested in USD and oriented with token=<mint>; include_empty_intervals=true, so a returned 0 is the source's documented no-swap interval and an absent candle is missing (null), never imputed.",
+          "Close screen from the largest material pool Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG (ORCA / SOL, Orca); its latest candle was within 25% of the token price at capture. Zero-volume days have no close.",
+          "Capture-time coverage check (not a 30-day reconciliation): candidate pools' h24 volume $417,670.60 vs the token record's h24 DEX volume $419,365.86 (99.60%), read seconds apart."
+        ],
+        "exclusions": [
+          "Pools beyond the top 10 by 24h USD volume at capture time were not fetched; a pool that was active earlier in the window but quiet at capture can therefore be absent.",
+          "The current open UTC day is excluded; centralized-exchange volume is excluded (DEX-only).",
+          "Non-material candidate Ema46A5kTJCd9DYP68CpBgCTfjaA1WoKxXTtx9uHtJLu (ORCA / xORCA, Orca): $503,813.79 30-day volume, 2.1872% of candidates.",
+          "Non-material candidate 4iUfim7a3ByE9tK3kBbsv14X1Mn26RHqedb2wXURHsj5 (ORCA / RAY 0.25%, Raydium (CLMM)): $308,669.44 30-day volume, 1.3400% of candidates.",
+          "Non-material candidate 4pLGbgRPFm1DVU75f9sFP63DcHXC5paHTBXfdqQnjR29 (ORCA / USDC, Hadron): $132,182.68 30-day volume, 0.5738% of candidates.",
+          "Non-material candidate 49tTgthTYLMPEqozZNyEQifqkGYxHqqDie9YxVczS3iB (ORCA / mSOL, Orca): $68,226.66 30-day volume, 0.2962% of candidates.",
+          "Non-material candidate 2ntusSb3dL7LBuTys6wG9pAyB3hWvaei1oa2MucX3Pct (ORCA / RAY, Orca): $67,415.51 30-day volume, 0.2927% of candidates."
+        ]
+      }
+    },
+    {
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "priceUsd": 0.1974095821,
+      "priceAsOf": "2026-12-12T07:14:33Z",
+      "pools": [
+        {
+          "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+          "dex": "Meteora",
+          "name": "JUP / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 1372204.03,
+              "closeUsd": 0.26540882
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 1988542.06,
+              "closeUsd": 0.26492633
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 2103399.22,
+              "closeUsd": 0.24940765
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 1502347.29,
+              "closeUsd": 0.26689751
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 1334114.84,
+              "closeUsd": 0.24028562
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 1472820.95,
+              "closeUsd": 0.26210374
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 1137903.71,
+              "closeUsd": 0.26126376
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 1503857.78,
+              "closeUsd": 0.24944105
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 2764938.31,
+              "closeUsd": 0.22764042
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 1333855.89,
+              "closeUsd": 0.21733465
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 1300498.2,
+              "closeUsd": 0.22449113
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 2878698.75,
+              "closeUsd": 0.23670014
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 1324556.89,
+              "closeUsd": 0.22185404
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 1245214.9,
+              "closeUsd": 0.2270259
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 1875389.54,
+              "closeUsd": 0.23683928
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 1127614.56,
+              "closeUsd": 0.24764408
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 662432.79,
+              "closeUsd": 0.23795304
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 887881.28,
+              "closeUsd": 0.24938478
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 1027684.65,
+              "closeUsd": 0.24858083
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 1337996.14,
+              "closeUsd": 0.23907457
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 934288.51,
+              "closeUsd": 0.22944956
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 2306178.06,
+              "closeUsd": 0.23753174
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 4040920.8,
+              "closeUsd": 0.19499975
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 2020298.52,
+              "closeUsd": 0.1938108
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 1910780.1,
+              "closeUsd": 0.21197122
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 972746.85,
+              "closeUsd": 0.20090177
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 818988.54,
+              "closeUsd": 0.19984216
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 767930.31,
+              "closeUsd": 0.20179804
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 730597.55,
+              "closeUsd": 0.19335179
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 830459.14,
+              "closeUsd": 0.19502769
+            }
+          ],
+          "volume30dUsd": 45515140.16,
+          "sharePct": 32.6519,
+          "missingDays": []
+        },
+        {
+          "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+          "dex": "Orca",
+          "name": "JUP / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 1605504.57,
+              "closeUsd": 0.26472662
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 1394628.81,
+              "closeUsd": 0.26456017
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 1604973.38,
+              "closeUsd": 0.24769504
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 1268001.19,
+              "closeUsd": 0.26645026
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 1099616.72,
+              "closeUsd": 0.24063682
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 1280793.04,
+              "closeUsd": 0.26218207
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 839662.17,
+              "closeUsd": 0.26257544
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 946461.67,
+              "closeUsd": 0.24997236
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 1385453.54,
+              "closeUsd": 0.22774333
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 817707.54,
+              "closeUsd": 0.21689576
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 582790.85,
+              "closeUsd": 0.22436505
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 1296257.55,
+              "closeUsd": 0.23616443
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 617224.93,
+              "closeUsd": 0.22086176
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 672340.45,
+              "closeUsd": 0.22600226
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 632755.36,
+              "closeUsd": 0.23708086
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 910952.94,
+              "closeUsd": 0.24804313
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 342143.28,
+              "closeUsd": 0.23871725
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 553501.59,
+              "closeUsd": 0.24943094
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 907078.65,
+              "closeUsd": 0.2480632
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 1165207.85,
+              "closeUsd": 0.23925446
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 697596.19,
+              "closeUsd": 0.22799708
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 2087194.93,
+              "closeUsd": 0.23776085
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 3206203.44,
+              "closeUsd": 0.19428696
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 2597795.19,
+              "closeUsd": 0.19292115
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 2462919.8,
+              "closeUsd": 0.21149915
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 1974065.3,
+              "closeUsd": 0.19985421
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 1312361.97,
+              "closeUsd": 0.19857622
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 1223693.3,
+              "closeUsd": 0.20477652
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 1418481.23,
+              "closeUsd": 0.19353892
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 976450.24,
+              "closeUsd": 0.19483748
+            }
+          ],
+          "volume30dUsd": 37879817.67,
+          "sharePct": 27.1744,
+          "missingDays": []
+        },
+        {
+          "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+          "dex": "ZeroFi",
+          "name": "JUP / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 1776566.78,
+              "closeUsd": 0.26513251
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 1436189.53,
+              "closeUsd": 0.26612042
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 1538774.14,
+              "closeUsd": 0.24882163
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 1212155.02,
+              "closeUsd": 0.2666578
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 1159613.38,
+              "closeUsd": 0.24164661
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 1283476.08,
+              "closeUsd": 0.26297171
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 636306.04,
+              "closeUsd": 0.26175064
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 1371127.87,
+              "closeUsd": 0.2496745
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 1420217.64,
+              "closeUsd": 0.22754517
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 1580016.33,
+              "closeUsd": 0.21731796
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 1163417.47,
+              "closeUsd": 0.22454276
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 1974331.86,
+              "closeUsd": 0.23624504
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 1343043.65,
+              "closeUsd": 0.2213926
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 1145899.44,
+              "closeUsd": 0.22665215
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 1135962.01,
+              "closeUsd": 0.23673752
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 603341.85,
+              "closeUsd": 0.24780149
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 400991.48,
+              "closeUsd": 0.2369461
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 603077.11,
+              "closeUsd": 0.24973027
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 1191780.56,
+              "closeUsd": 0.2476608
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 771034.51,
+              "closeUsd": 0.23893862
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 883322.0,
+              "closeUsd": 0.22879654
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 966007.56,
+              "closeUsd": 0.23693161
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 2068093.82,
+              "closeUsd": 0.19493465
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 476703.46,
+              "closeUsd": 0.19327757
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 1013005.64,
+              "closeUsd": 0.21197031
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 471438.66,
+              "closeUsd": 0.20187796
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 0.0,
+              "closeUsd": null
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 0.0,
+              "closeUsd": null
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 198893.21,
+              "closeUsd": 0.19336044
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 253724.42,
+              "closeUsd": 0.195073
+            }
+          ],
+          "volume30dUsd": 30078511.52,
+          "sharePct": 21.5779,
+          "missingDays": []
+        },
+        {
+          "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+          "dex": "Meteora",
+          "name": "JUP / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 2027823.89,
+              "closeUsd": 0.26595641
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 1620817.52,
+              "closeUsd": 0.26613899
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 415568.02,
+              "closeUsd": 0.24802228
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 341865.88,
+              "closeUsd": 0.26736793
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 290058.26,
+              "closeUsd": 0.2410154
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 1551613.17,
+              "closeUsd": 0.26268031
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 546567.92,
+              "closeUsd": 0.26182708
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 222281.2,
+              "closeUsd": 0.2500681
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 322916.59,
+              "closeUsd": 0.2277454
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 223388.21,
+              "closeUsd": 0.2174758
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 126515.26,
+              "closeUsd": 0.22381466
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 339626.68,
+              "closeUsd": 0.23825189
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 216605.22,
+              "closeUsd": 0.22159213
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 239595.14,
+              "closeUsd": 0.22503182
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 126103.07,
+              "closeUsd": 0.23673312
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 192986.14,
+              "closeUsd": 0.24766936
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 65083.13,
+              "closeUsd": 0.23777277
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 155076.18,
+              "closeUsd": 0.24980362
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 182242.09,
+              "closeUsd": 0.24796572
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 214151.5,
+              "closeUsd": 0.23925521
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 131080.55,
+              "closeUsd": 0.22887018
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 478922.18,
+              "closeUsd": 0.23673407
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 571907.36,
+              "closeUsd": 0.19458827
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 497776.62,
+              "closeUsd": 0.19307223
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 233810.35,
+              "closeUsd": 0.21161799
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 140379.54,
+              "closeUsd": 0.20137558
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 108170.38,
+              "closeUsd": 0.19894375
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 178218.57,
+              "closeUsd": 0.2035035
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 111067.13,
+              "closeUsd": 0.19341821
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 84744.8,
+              "closeUsd": 0.19549376
+            }
+          ],
+          "volume30dUsd": 11956962.55,
+          "sharePct": 8.5777,
+          "missingDays": []
+        },
+        {
+          "address": "4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+          "dex": "Orca",
+          "name": "JUP / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 27031.65,
+              "closeUsd": 0.2646896
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 36999.32,
+              "closeUsd": 0.26444002
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 53224.44,
+              "closeUsd": 0.24864539
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 41181.62,
+              "closeUsd": 0.26665608
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 29430.45,
+              "closeUsd": 0.24140273
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 179610.88,
+              "closeUsd": 0.26250922
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 24488.57,
+              "closeUsd": 0.26215279
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 88754.61,
+              "closeUsd": 0.24953069
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 60000.3,
+              "closeUsd": 0.227925
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 73756.79,
+              "closeUsd": 0.21654991
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 81621.54,
+              "closeUsd": 0.22446513
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 204925.46,
+              "closeUsd": 0.23532231
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 110600.52,
+              "closeUsd": 0.22222318
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 120297.02,
+              "closeUsd": 0.22670954
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 67755.12,
+              "closeUsd": 0.23713334
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 171490.16,
+              "closeUsd": 0.24729489
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 60652.78,
+              "closeUsd": 0.23742259
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 282898.42,
+              "closeUsd": 0.24930537
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 375871.44,
+              "closeUsd": 0.24809953
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 435554.84,
+              "closeUsd": 0.23928266
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 235344.23,
+              "closeUsd": 0.22875802
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 280378.1,
+              "closeUsd": 0.23673389
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 350156.72,
+              "closeUsd": 0.19440824
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 81658.11,
+              "closeUsd": 0.19317196
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 134670.07,
+              "closeUsd": 0.2118182
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 83417.55,
+              "closeUsd": 0.20070123
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 56530.32,
+              "closeUsd": 0.19863245
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 92071.88,
+              "closeUsd": 0.20348946
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 61898.72,
+              "closeUsd": 0.19345041
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 36422.53,
+              "closeUsd": 0.19500301
+            }
+          ],
+          "volume30dUsd": 3938694.16,
+          "sharePct": 2.8256,
+          "missingDays": []
+        },
+        {
+          "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+          "dex": "Meteora",
+          "name": "JUP / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 56487.62,
+              "closeUsd": 0.26537039
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 80774.67,
+              "closeUsd": 0.26470106
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 112400.46,
+              "closeUsd": 0.24854848
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 156783.66,
+              "closeUsd": 0.26627885
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 127652.34,
+              "closeUsd": 0.24107724
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 104930.08,
+              "closeUsd": 0.26195114
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 82987.81,
+              "closeUsd": 0.2631489
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 105257.1,
+              "closeUsd": 0.25051433
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 113637.57,
+              "closeUsd": 0.22716961
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 62035.66,
+              "closeUsd": 0.21784944
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 48594.28,
+              "closeUsd": 0.22469152
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 116603.59,
+              "closeUsd": 0.23737439
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 55861.79,
+              "closeUsd": 0.22163499
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 43327.8,
+              "closeUsd": 0.22571984
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 47136.98,
+              "closeUsd": 0.23696889
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 71442.87,
+              "closeUsd": 0.24811202
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 26379.18,
+              "closeUsd": 0.23868108
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 39592.6,
+              "closeUsd": 0.24994182
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 68278.46,
+              "closeUsd": 0.24846543
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 61776.07,
+              "closeUsd": 0.23970945
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 31296.43,
+              "closeUsd": 0.22887462
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 99620.41,
+              "closeUsd": 0.23746236
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 319252.01,
+              "closeUsd": 0.19491644
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 120213.18,
+              "closeUsd": 0.19383443
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 153296.23,
+              "closeUsd": 0.21203332
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 84623.91,
+              "closeUsd": 0.20022585
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 51914.12,
+              "closeUsd": 0.19874014
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 69289.29,
+              "closeUsd": 0.20472043
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 56630.08,
+              "closeUsd": 0.19455269
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 45047.46,
+              "closeUsd": 0.19548618
+            }
+          ],
+          "volume30dUsd": 2613123.71,
+          "sharePct": 1.8746,
+          "missingDays": []
+        },
+        {
+          "address": "EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+          "dex": "Raydium (CLMM)",
+          "name": "JUP / SOL 0.05%",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 85471.13,
+              "closeUsd": 0.26457069
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 91233.68,
+              "closeUsd": 0.26439839
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 88404.33,
+              "closeUsd": 0.24766589
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 51962.12,
+              "closeUsd": 0.26650194
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 58094.57,
+              "closeUsd": 0.24042588
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 77064.31,
+              "closeUsd": 0.26245362
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 58779.41,
+              "closeUsd": 0.26252577
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 54288.93,
+              "closeUsd": 0.24994538
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 88327.02,
+              "closeUsd": 0.22731291
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 70371.36,
+              "closeUsd": 0.21712051
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 46858.2,
+              "closeUsd": 0.22498564
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 108793.09,
+              "closeUsd": 0.23617915
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 51078.14,
+              "closeUsd": 0.22161766
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 46789.44,
+              "closeUsd": 0.22595889
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 46295.35,
+              "closeUsd": 0.23689342
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 50711.74,
+              "closeUsd": 0.24848173
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 17533.56,
+              "closeUsd": 0.23869667
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 28289.8,
+              "closeUsd": 0.24947517
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 40549.07,
+              "closeUsd": 0.24808708
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 53648.1,
+              "closeUsd": 0.23930221
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 29352.65,
+              "closeUsd": 0.2281868
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 89796.13,
+              "closeUsd": 0.23751587
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 118415.28,
+              "closeUsd": 0.19421916
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 205866.78,
+              "closeUsd": 0.19297576
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 177742.76,
+              "closeUsd": 0.21151437
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 61235.37,
+              "closeUsd": 0.19987682
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 99229.96,
+              "closeUsd": 0.19854874
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 138034.7,
+              "closeUsd": 0.20477799
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 74002.14,
+              "closeUsd": 0.19352134
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 63158.78,
+              "closeUsd": 0.19488417
+            }
+          ],
+          "volume30dUsd": 2271377.9,
+          "sharePct": 1.6295,
+          "missingDays": []
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-12",
+          "volumeUsd": 6951089.67,
+          "closeUsd": 0.26540882
+        },
+        {
+          "date": "2026-11-13",
+          "volumeUsd": 6649185.59,
+          "closeUsd": 0.26492633
+        },
+        {
+          "date": "2026-11-14",
+          "volumeUsd": 5916743.99,
+          "closeUsd": 0.24940765
+        },
+        {
+          "date": "2026-11-15",
+          "volumeUsd": 4574296.78,
+          "closeUsd": 0.26689751
+        },
+        {
+          "date": "2026-11-16",
+          "volumeUsd": 4098580.56,
+          "closeUsd": 0.24028562
+        },
+        {
+          "date": "2026-11-17",
+          "volumeUsd": 5950308.51,
+          "closeUsd": 0.26210374
+        },
+        {
+          "date": "2026-11-18",
+          "volumeUsd": 3326695.63,
+          "closeUsd": 0.26126376
+        },
+        {
+          "date": "2026-11-19",
+          "volumeUsd": 4292029.16,
+          "closeUsd": 0.24944105
+        },
+        {
+          "date": "2026-11-20",
+          "volumeUsd": 6155490.97,
+          "closeUsd": 0.22764042
+        },
+        {
+          "date": "2026-11-21",
+          "volumeUsd": 4161131.78,
+          "closeUsd": 0.21733465
+        },
+        {
+          "date": "2026-11-22",
+          "volumeUsd": 3350295.8,
+          "closeUsd": 0.22449113
+        },
+        {
+          "date": "2026-11-23",
+          "volumeUsd": 6919236.98,
+          "closeUsd": 0.23670014
+        },
+        {
+          "date": "2026-11-24",
+          "volumeUsd": 3718971.14,
+          "closeUsd": 0.22185404
+        },
+        {
+          "date": "2026-11-25",
+          "volumeUsd": 3513464.19,
+          "closeUsd": 0.2270259
+        },
+        {
+          "date": "2026-11-26",
+          "volumeUsd": 3931397.43,
+          "closeUsd": 0.23683928
+        },
+        {
+          "date": "2026-11-27",
+          "volumeUsd": 3128540.26,
+          "closeUsd": 0.24764408
+        },
+        {
+          "date": "2026-11-28",
+          "volumeUsd": 1575216.2,
+          "closeUsd": 0.23795304
+        },
+        {
+          "date": "2026-11-29",
+          "volumeUsd": 2550316.98,
+          "closeUsd": 0.24938478
+        },
+        {
+          "date": "2026-11-30",
+          "volumeUsd": 3793484.92,
+          "closeUsd": 0.24858083
+        },
+        {
+          "date": "2026-12-01",
+          "volumeUsd": 4039369.01,
+          "closeUsd": 0.23907457
+        },
+        {
+          "date": "2026-12-02",
+          "volumeUsd": 2942280.56,
+          "closeUsd": 0.22944956
+        },
+        {
+          "date": "2026-12-03",
+          "volumeUsd": 6308097.37,
+          "closeUsd": 0.23753174
+        },
+        {
+          "date": "2026-12-04",
+          "volumeUsd": 10674949.43,
+          "closeUsd": 0.19499975
+        },
+        {
+          "date": "2026-12-05",
+          "volumeUsd": 6000311.86,
+          "closeUsd": 0.1938108
+        },
+        {
+          "date": "2026-12-06",
+          "volumeUsd": 6086224.95,
+          "closeUsd": 0.21197122
+        },
+        {
+          "date": "2026-12-07",
+          "volumeUsd": 3787907.18,
+          "closeUsd": 0.20090177
+        },
+        {
+          "date": "2026-12-08",
+          "volumeUsd": 2447195.29,
+          "closeUsd": 0.19984216
+        },
+        {
+          "date": "2026-12-09",
+          "volumeUsd": 2469238.05,
+          "closeUsd": 0.20179804
+        },
+        {
+          "date": "2026-12-10",
+          "volumeUsd": 2651570.06,
+          "closeUsd": 0.19335179
+        },
+        {
+          "date": "2026-12-11",
+          "volumeUsd": 2290007.37,
+          "closeUsd": 0.19502769
+        }
+      ],
+      "coverage": {
+        "closedDays": 30,
+        "daysWithVolume": 30,
+        "missingDays": [],
+        "materialPoolCount": 7,
+        "poolsConsidered": 10,
+        "materialSharePct": 96.3115
+      },
+      "reconciliation": {
+        "tokenVolume30dUsd": null,
+        "poolVolume30dUsd": 134253627.67,
+        "differencePct": null,
+        "note": "No comparable CoinGecko 30-day DEX token total was used: the onchain token record exposes h24 volume only, token OHLCV covers only the most liquid pool, and coin-level market volume mixes centralized and decentralized venues. The capture-time h24 coverage check is in provenance notes."
+      },
+      "provenance": {
+        "endpoints": [
+          "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools?include=base_token,quote_token,dex&page=1&sort=h24_volume_usd_desc",
+          "/onchain/networks/solana/pools/C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe/ohlcv/day?aggregate=1&limit=35&currency=usd&token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&include_empty_intervals=true"
+        ],
+        "capturedAt": "2026-12-12T07:14:33Z",
+        "windowStart": "2026-11-12",
+        "windowEnd": "2026-12-11",
+        "notes": [
+          "CoinGecko onchain token record: symbol JUP, coingecko_coin_id jupiter-exchange-solana, mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN.",
+          "Candidates are the top pools by h24_volume_usd_desc at capture time (max 10); material pools are the smallest descending-30-day-volume set reaching >=95% of candidate 30-day volume.",
+          "sharePct is a pool's share of candidate (considered) 30-day volume, so material shares sum to materialSharePct.",
+          "OHLCV requested in USD and oriented with token=<mint>; include_empty_intervals=true, so a returned 0 is the source's documented no-swap interval and an absent candle is missing (null), never imputed.",
+          "Close screen from the largest material pool C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg (JUP / SOL, Meteora); its latest candle was within 25% of the token price at capture. Zero-volume days have no close.",
+          "Capture-time coverage check (not a 30-day reconciliation): candidate pools' h24 volume $2,964,489.36 vs the token record's h24 DEX volume $3,013,978.70 (98.36%), read seconds apart."
+        ],
+        "exclusions": [
+          "Pools beyond the top 10 by 24h USD volume at capture time were not fetched; a pool that was active earlier in the window but quiet at capture can therefore be absent.",
+          "The current open UTC day is excluded; centralized-exchange volume is excluded (DEX-only).",
+          "Non-material candidate 2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL (JUP / JitoSOL, Meteora): $2,240,848.49 30-day volume, 1.6076% of candidates.",
+          "Non-material candidate Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf (JUP / SOL, Meteora): $1,823,338.23 30-day volume, 1.3080% of candidates.",
+          "Non-material candidate 3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe (MET / JUP, Meteora): $1,077,344.03 30-day volume, 0.7729% of candidates."
+        ]
+      }
+    },
+    {
+      "symbol": "RAY",
+      "name": "Raydium",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "priceUsd": 1.1458828659,
+      "priceAsOf": "2026-12-12T07:14:39Z",
+      "pools": [
+        {
+          "address": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+          "dex": "Raydium (CLMM)",
+          "name": "RAY / SOL 0.05%",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 1392265.73,
+              "closeUsd": 1.60786953
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 2081120.94,
+              "closeUsd": 1.48459305
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 2626206.4,
+              "closeUsd": 1.34586284
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 1702474.17,
+              "closeUsd": 1.43151575
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 1078647.5,
+              "closeUsd": 1.39369804
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 1320660.42,
+              "closeUsd": 1.4573175
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 1085398.14,
+              "closeUsd": 1.40286643
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 1236310.04,
+              "closeUsd": 1.38662277
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 2627189.6,
+              "closeUsd": 1.28834815
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 2941466.95,
+              "closeUsd": 1.33768122
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 1350972.07,
+              "closeUsd": 1.31725305
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 2403648.44,
+              "closeUsd": 1.31284895
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 1731286.99,
+              "closeUsd": 1.23555478
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 2646673.12,
+              "closeUsd": 1.32037322
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 1880220.73,
+              "closeUsd": 1.30016371
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 2062219.69,
+              "closeUsd": 1.30017911
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 1209391.9,
+              "closeUsd": 1.28737545
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 1134925.45,
+              "closeUsd": 1.28347621
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 2033323.01,
+              "closeUsd": 1.34912713
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 2247021.49,
+              "closeUsd": 1.32731405
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 2480433.37,
+              "closeUsd": 1.31181033
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 3817600.66,
+              "closeUsd": 1.30703017
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 6585620.88,
+              "closeUsd": 1.07068544
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 4403165.49,
+              "closeUsd": 1.06131375
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 4940311.02,
+              "closeUsd": 1.23396324
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 2095807.64,
+              "closeUsd": 1.19056683
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 1386056.71,
+              "closeUsd": 1.19487173
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 1535340.67,
+              "closeUsd": 1.21213196
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 1124582.34,
+              "closeUsd": 1.15257559
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 1089363.24,
+              "closeUsd": 1.1385343
+            }
+          ],
+          "volume30dUsd": 66249704.8,
+          "sharePct": 55.1409,
+          "missingDays": []
+        },
+        {
+          "address": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
+          "dex": "Raydium",
+          "name": "RAY / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 428843.2,
+              "closeUsd": 1.60967331
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 778418.53,
+              "closeUsd": 1.48462213
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 1104734.2,
+              "closeUsd": 1.34772803
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 943258.3,
+              "closeUsd": 1.4306958
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 592101.44,
+              "closeUsd": 1.39457396
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 605944.02,
+              "closeUsd": 1.46002876
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 415618.01,
+              "closeUsd": 1.40668333
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 458791.72,
+              "closeUsd": 1.38582652
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 1177090.59,
+              "closeUsd": 1.29225264
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 969034.39,
+              "closeUsd": 1.33921872
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 328132.84,
+              "closeUsd": 1.31713998
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 823089.08,
+              "closeUsd": 1.31277304
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 592001.91,
+              "closeUsd": 1.24519043
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 741156.76,
+              "closeUsd": 1.32540025
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 403901.41,
+              "closeUsd": 1.2975204
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 463202.05,
+              "closeUsd": 1.29883739
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 200964.1,
+              "closeUsd": 1.29652293
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 366878.41,
+              "closeUsd": 1.28516061
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 559336.91,
+              "closeUsd": 1.34817094
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 598579.13,
+              "closeUsd": 1.33906093
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 581652.0,
+              "closeUsd": 1.31289826
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 1771000.45,
+              "closeUsd": 1.30996136
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 2203753.49,
+              "closeUsd": 1.0709567
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 1898184.17,
+              "closeUsd": 1.0613383
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 1413557.22,
+              "closeUsd": 1.23706246
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 522787.49,
+              "closeUsd": 1.19152133
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 356373.28,
+              "closeUsd": 1.19075563
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 537728.54,
+              "closeUsd": 1.21335843
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 323712.78,
+              "closeUsd": 1.15423561
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 372094.12,
+              "closeUsd": 1.14107569
+            }
+          ],
+          "volume30dUsd": 22531920.54,
+          "sharePct": 18.7538,
+          "missingDays": []
+        },
+        {
+          "address": "7DFVkReyQT52W1ocZ6Xuva1QSqa6KeGuk9boGALi9C4H",
+          "dex": "Raydium (CLMM)",
+          "name": "RAY / USDC",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 708774.37,
+              "closeUsd": 1.60996237
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 1105077.42,
+              "closeUsd": 1.48436854
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 1648213.06,
+              "closeUsd": 1.34737713
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 1310863.76,
+              "closeUsd": 1.43047865
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 914462.02,
+              "closeUsd": 1.39556689
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 944658.67,
+              "closeUsd": 1.45914453
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 647385.03,
+              "closeUsd": 1.40334338
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 726025.83,
+              "closeUsd": 1.38761688
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 1386247.07,
+              "closeUsd": 1.29129823
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 1293176.37,
+              "closeUsd": 1.33430193
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 515570.93,
+              "closeUsd": 1.31818406
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 1237171.65,
+              "closeUsd": 1.30696679
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 930711.94,
+              "closeUsd": 1.23573258
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 1187197.42,
+              "closeUsd": 1.32111789
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 582582.47,
+              "closeUsd": 1.29514896
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 783348.04,
+              "closeUsd": 1.29773162
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 339168.27,
+              "closeUsd": 1.28703826
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 564089.19,
+              "closeUsd": 1.28466208
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 628020.35,
+              "closeUsd": 1.35113542
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 57718.44,
+              "closeUsd": 1.32652523
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 62765.95,
+              "closeUsd": 1.31077817
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 150206.3,
+              "closeUsd": 1.30945551
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 89856.21,
+              "closeUsd": 1.07378889
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 88126.75,
+              "closeUsd": 1.06081541
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 66987.13,
+              "closeUsd": 1.23613632
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 35202.04,
+              "closeUsd": 1.18977917
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 27501.33,
+              "closeUsd": 1.19502951
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 33129.23,
+              "closeUsd": 1.21090783
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 23362.23,
+              "closeUsd": 1.15278614
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 23126.63,
+              "closeUsd": 1.13991204
+            }
+          ],
+          "volume30dUsd": 18110726.1,
+          "sharePct": 15.0739,
+          "missingDays": []
+        },
+        {
+          "address": "DVa7Qmb5ct9RCpaU7UTpSaf3GVMYz17vNVU67XpdCRut",
+          "dex": "Raydium",
+          "name": "RAY / USDT",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 101578.05,
+              "closeUsd": 1.60543254
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 187833.86,
+              "closeUsd": 1.48681065
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 274051.14,
+              "closeUsd": 1.342464
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 210342.27,
+              "closeUsd": 1.43006939
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 152497.56,
+              "closeUsd": 1.39785045
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 149975.68,
+              "closeUsd": 1.45851581
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 100198.55,
+              "closeUsd": 1.40602062
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 113601.11,
+              "closeUsd": 1.38367251
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 266659.54,
+              "closeUsd": 1.28963437
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 231368.96,
+              "closeUsd": 1.33585811
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 80897.29,
+              "closeUsd": 1.31329594
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 204688.77,
+              "closeUsd": 1.31534941
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 139634.48,
+              "closeUsd": 1.23037676
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 177996.96,
+              "closeUsd": 1.32524316
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 99388.65,
+              "closeUsd": 1.2966483
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 108349.41,
+              "closeUsd": 1.3001367
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 48066.62,
+              "closeUsd": 1.28483882
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 86033.78,
+              "closeUsd": 1.27979381
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 178214.3,
+              "closeUsd": 1.34190556
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 147010.72,
+              "closeUsd": 1.32387671
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 137531.16,
+              "closeUsd": 1.31579524
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 477073.56,
+              "closeUsd": 1.30654899
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 504348.99,
+              "closeUsd": 1.06696331
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 444062.23,
+              "closeUsd": 1.06083606
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 348503.11,
+              "closeUsd": 1.24106059
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 126958.52,
+              "closeUsd": 1.19000754
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 86265.16,
+              "closeUsd": 1.19346621
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 127615.12,
+              "closeUsd": 1.21587336
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 73980.7,
+              "closeUsd": 1.15193916
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 94527.39,
+              "closeUsd": 1.14215391
+            }
+          ],
+          "volume30dUsd": 5479253.64,
+          "sharePct": 4.5605,
+          "missingDays": []
+        },
+        {
+          "address": "AVs9TA4nWDzfPJE9gGVNJMVhcQy3V9PGazuz33BfG2RA",
+          "dex": "Raydium",
+          "name": "RAY / SOL",
+          "daily": [
+            {
+              "date": "2026-11-12",
+              "volumeUsd": 108366.15,
+              "closeUsd": 1.60970412
+            },
+            {
+              "date": "2026-11-13",
+              "volumeUsd": 169991.07,
+              "closeUsd": 1.47201133
+            },
+            {
+              "date": "2026-11-14",
+              "volumeUsd": 165607.88,
+              "closeUsd": 1.34688123
+            },
+            {
+              "date": "2026-11-15",
+              "volumeUsd": 158897.67,
+              "closeUsd": 1.42488438
+            },
+            {
+              "date": "2026-11-16",
+              "volumeUsd": 102794.09,
+              "closeUsd": 1.39495265
+            },
+            {
+              "date": "2026-11-17",
+              "volumeUsd": 111755.16,
+              "closeUsd": 1.45536749
+            },
+            {
+              "date": "2026-11-18",
+              "volumeUsd": 84864.87,
+              "closeUsd": 1.404176
+            },
+            {
+              "date": "2026-11-19",
+              "volumeUsd": 92372.3,
+              "closeUsd": 1.38799088
+            },
+            {
+              "date": "2026-11-20",
+              "volumeUsd": 305697.1,
+              "closeUsd": 1.29839279
+            },
+            {
+              "date": "2026-11-21",
+              "volumeUsd": 218364.25,
+              "closeUsd": 1.33841993
+            },
+            {
+              "date": "2026-11-22",
+              "volumeUsd": 86382.4,
+              "closeUsd": 1.31870625
+            },
+            {
+              "date": "2026-11-23",
+              "volumeUsd": 138878.74,
+              "closeUsd": 1.31290148
+            },
+            {
+              "date": "2026-11-24",
+              "volumeUsd": 105517.45,
+              "closeUsd": 1.23657724
+            },
+            {
+              "date": "2026-11-25",
+              "volumeUsd": 164459.06,
+              "closeUsd": 1.31801249
+            },
+            {
+              "date": "2026-11-26",
+              "volumeUsd": 131492.26,
+              "closeUsd": 1.29825531
+            },
+            {
+              "date": "2026-11-27",
+              "volumeUsd": 111120.76,
+              "closeUsd": 1.29812408
+            },
+            {
+              "date": "2026-11-28",
+              "volumeUsd": 67537.71,
+              "closeUsd": 1.2871816
+            },
+            {
+              "date": "2026-11-29",
+              "volumeUsd": 69313.15,
+              "closeUsd": 1.28441176
+            },
+            {
+              "date": "2026-11-30",
+              "volumeUsd": 117272.39,
+              "closeUsd": 1.34829508
+            },
+            {
+              "date": "2026-12-01",
+              "volumeUsd": 168200.24,
+              "closeUsd": 1.32744119
+            },
+            {
+              "date": "2026-12-02",
+              "volumeUsd": 209202.68,
+              "closeUsd": 1.31365509
+            },
+            {
+              "date": "2026-12-03",
+              "volumeUsd": 252662.53,
+              "closeUsd": 1.31147982
+            },
+            {
+              "date": "2026-12-04",
+              "volumeUsd": 621293.76,
+              "closeUsd": 1.07371154
+            },
+            {
+              "date": "2026-12-05",
+              "volumeUsd": 235964.16,
+              "closeUsd": 1.06116942
+            },
+            {
+              "date": "2026-12-06",
+              "volumeUsd": 641371.08,
+              "closeUsd": 1.22767478
+            },
+            {
+              "date": "2026-12-07",
+              "volumeUsd": 140195.79,
+              "closeUsd": 1.19581736
+            },
+            {
+              "date": "2026-12-08",
+              "volumeUsd": 96020.22,
+              "closeUsd": 1.19495878
+            },
+            {
+              "date": "2026-12-09",
+              "volumeUsd": 100306.12,
+              "closeUsd": 1.21579885
+            },
+            {
+              "date": "2026-12-10",
+              "volumeUsd": 84396.46,
+              "closeUsd": 1.15164204
+            },
+            {
+              "date": "2026-12-11",
+              "volumeUsd": 83901.38,
+              "closeUsd": 1.1398989
+            }
+          ],
+          "volume30dUsd": 5144198.88,
+          "sharePct": 4.2816,
+          "missingDays": []
+        }
+      ],
+      "daily": [
+        {
+          "date": "2026-11-12",
+          "volumeUsd": 2739827.5,
+          "closeUsd": 1.60786953
+        },
+        {
+          "date": "2026-11-13",
+          "volumeUsd": 4322441.82,
+          "closeUsd": 1.48459305
+        },
+        {
+          "date": "2026-11-14",
+          "volumeUsd": 5818812.68,
+          "closeUsd": 1.34586284
+        },
+        {
+          "date": "2026-11-15",
+          "volumeUsd": 4325836.17,
+          "closeUsd": 1.43151575
+        },
+        {
+          "date": "2026-11-16",
+          "volumeUsd": 2840502.61,
+          "closeUsd": 1.39369804
+        },
+        {
+          "date": "2026-11-17",
+          "volumeUsd": 3132993.95,
+          "closeUsd": 1.4573175
+        },
+        {
+          "date": "2026-11-18",
+          "volumeUsd": 2333464.6,
+          "closeUsd": 1.40286643
+        },
+        {
+          "date": "2026-11-19",
+          "volumeUsd": 2627101.0,
+          "closeUsd": 1.38662277
+        },
+        {
+          "date": "2026-11-20",
+          "volumeUsd": 5762883.9,
+          "closeUsd": 1.28834815
+        },
+        {
+          "date": "2026-11-21",
+          "volumeUsd": 5653410.92,
+          "closeUsd": 1.33768122
+        },
+        {
+          "date": "2026-11-22",
+          "volumeUsd": 2361955.53,
+          "closeUsd": 1.31725305
+        },
+        {
+          "date": "2026-11-23",
+          "volumeUsd": 4807476.68,
+          "closeUsd": 1.31284895
+        },
+        {
+          "date": "2026-11-24",
+          "volumeUsd": 3499152.77,
+          "closeUsd": 1.23555478
+        },
+        {
+          "date": "2026-11-25",
+          "volumeUsd": 4917483.32,
+          "closeUsd": 1.32037322
+        },
+        {
+          "date": "2026-11-26",
+          "volumeUsd": 3097585.52,
+          "closeUsd": 1.30016371
+        },
+        {
+          "date": "2026-11-27",
+          "volumeUsd": 3528239.95,
+          "closeUsd": 1.30017911
+        },
+        {
+          "date": "2026-11-28",
+          "volumeUsd": 1865128.6,
+          "closeUsd": 1.28737545
+        },
+        {
+          "date": "2026-11-29",
+          "volumeUsd": 2221239.98,
+          "closeUsd": 1.28347621
+        },
+        {
+          "date": "2026-11-30",
+          "volumeUsd": 3516166.96,
+          "closeUsd": 1.34912713
+        },
+        {
+          "date": "2026-12-01",
+          "volumeUsd": 3218530.02,
+          "closeUsd": 1.32731405
+        },
+        {
+          "date": "2026-12-02",
+          "volumeUsd": 3471585.16,
+          "closeUsd": 1.31181033
+        },
+        {
+          "date": "2026-12-03",
+          "volumeUsd": 6468543.5,
+          "closeUsd": 1.30703017
+        },
+        {
+          "date": "2026-12-04",
+          "volumeUsd": 10004873.33,
+          "closeUsd": 1.07068544
+        },
+        {
+          "date": "2026-12-05",
+          "volumeUsd": 7069502.8,
+          "closeUsd": 1.06131375
+        },
+        {
+          "date": "2026-12-06",
+          "volumeUsd": 7410729.56,
+          "closeUsd": 1.23396324
+        },
+        {
+          "date": "2026-12-07",
+          "volumeUsd": 2920951.48,
+          "closeUsd": 1.19056683
+        },
+        {
+          "date": "2026-12-08",
+          "volumeUsd": 1952216.7,
+          "closeUsd": 1.19487173
+        },
+        {
+          "date": "2026-12-09",
+          "volumeUsd": 2334119.68,
+          "closeUsd": 1.21213196
+        },
+        {
+          "date": "2026-12-10",
+          "volumeUsd": 1630034.51,
+          "closeUsd": 1.15257559
+        },
+        {
+          "date": "2026-12-11",
+          "volumeUsd": 1663012.76,
+          "closeUsd": 1.1385343
+        }
+      ],
+      "coverage": {
+        "closedDays": 30,
+        "daysWithVolume": 30,
+        "missingDays": [],
+        "materialPoolCount": 5,
+        "poolsConsidered": 10,
+        "materialSharePct": 97.8107
+      },
+      "reconciliation": {
+        "tokenVolume30dUsd": null,
+        "poolVolume30dUsd": 117515803.96,
+        "differencePct": null,
+        "note": "No comparable CoinGecko 30-day DEX token total was used: the onchain token record exposes h24 volume only, token OHLCV covers only the most liquid pool, and coin-level market volume mixes centralized and decentralized venues. The capture-time h24 coverage check is in provenance notes."
+      },
+      "provenance": {
+        "endpoints": [
+          "/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+          "/onchain/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R/pools?include=base_token,quote_token,dex&page=1&sort=h24_volume_usd_desc",
+          "/onchain/networks/solana/pools/2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/DVa7Qmb5ct9RCpaU7UTpSaf3GVMYz17vNVU67XpdCRut/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/AVs9TA4nWDzfPJE9gGVNJMVhcQy3V9PGazuz33BfG2RA/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/7DFVkReyQT52W1ocZ6Xuva1QSqa6KeGuk9boGALi9C4H/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/D3C5H4YU7rjhK7ePrGtK1Bhde4tfeiTr98axdZnA7tet/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/Enfoa5Xdtirwa46xxa5LUVcQWe7EUb2pGzTjfvU7EBS1/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/987VwvJZ5FRjWCY9ZwC2tRUGL8FbMT1aF4pUrT7XjPjD/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/61R1ndXxvsWXXkWSyNkCxnzwd3zUNB8Q2ibmkiLPC8ht/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true",
+          "/onchain/networks/solana/pools/9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN/ohlcv/day?aggregate=1&limit=35&currency=usd&token=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&include_empty_intervals=true"
+        ],
+        "capturedAt": "2026-12-12T07:14:39Z",
+        "windowStart": "2026-11-12",
+        "windowEnd": "2026-12-11",
+        "notes": [
+          "CoinGecko onchain token record: symbol RAY, coingecko_coin_id raydium, mint 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R.",
+          "Candidates are the top pools by h24_volume_usd_desc at capture time (max 10); material pools are the smallest descending-30-day-volume set reaching >=95% of candidate 30-day volume.",
+          "sharePct is a pool's share of candidate (considered) 30-day volume, so material shares sum to materialSharePct.",
+          "OHLCV requested in USD and oriented with token=<mint>; include_empty_intervals=true, so a returned 0 is the source's documented no-swap interval and an absent candle is missing (null), never imputed.",
+          "Close screen from the largest material pool 2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2 (RAY / SOL 0.05%, Raydium (CLMM)); its latest candle was within 25% of the token price at capture. Zero-volume days have no close.",
+          "Capture-time coverage check (not a 30-day reconciliation): candidate pools' h24 volume $1,722,627.12 vs the token record's h24 DEX volume $1,758,644.43 (97.95%), read seconds apart."
+        ],
+        "exclusions": [
+          "Pools beyond the top 10 by 24h USD volume at capture time were not fetched; a pool that was active earlier in the window but quiet at capture can therefore be absent.",
+          "The current open UTC day is excluded; centralized-exchange volume is excluded (DEX-only).",
+          "Non-material candidate Enfoa5Xdtirwa46xxa5LUVcQWe7EUb2pGzTjfvU7EBS1 (RAY / SOL 0.25%, Raydium (CLMM)): $837,426.25 30-day volume, 0.6970% of candidates.",
+          "Non-material candidate D3C5H4YU7rjhK7ePrGtK1Bhde4tfeiTr98axdZnA7tet (RAY / SOL, Orca): $648,907.80 30-day volume, 0.5401% of candidates.",
+          "Non-material candidate 61R1ndXxvsWXXkWSyNkCxnzwd3zUNB8Q2ibmkiLPC8ht (RAY / USDC 0.25%, Raydium (CLMM)): $553,656.23 30-day volume, 0.4608% of candidates.",
+          "Non-material candidate 9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN (JUP / RAY 0.25%, Raydium (CLMM)): $347,847.17 30-day volume, 0.2895% of candidates.",
+          "Non-material candidate 987VwvJZ5FRjWCY9ZwC2tRUGL8FbMT1aF4pUrT7XjPjD (RAYCAT / RAY, Raydium (CLMM)): $242,504.07 30-day volume, 0.2018% of candidates."
+        ]
+      }
+    }
+  ]
+}

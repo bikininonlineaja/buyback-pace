@@ -1,0 +1,132 @@
+{
+  "data": [
+    {
+      "id": "solana_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "type": "pool",
+      "attributes": {
+        "address": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "name": "SOL / USDC",
+        "volume_usd": {
+          "m5": "1",
+          "h24": "500000.25"
+        },
+        "reserve_in_usd": "9000000",
+        "base_token_price_usd": "123.4"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "type": "pool",
+      "attributes": {
+        "address": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "name": "SOL / USDT",
+        "volume_usd": {
+          "m5": "1",
+          "h24": "100000"
+        },
+        "reserve_in_usd": "2000000",
+        "base_token_price_usd": "123.4"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "type": "pool",
+      "attributes": {
+        "address": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "name": "SOL / USDC duplicate",
+        "volume_usd": {
+          "m5": "1",
+          "h24": "500000"
+        },
+        "reserve_in_usd": "1",
+        "base_token_price_usd": "123.4"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_not base58!",
+      "type": "pool",
+      "attributes": {
+        "address": "not base58!",
+        "name": "bad",
+        "volume_usd": {
+          "m5": "1",
+          "h24": "1"
+        },
+        "reserve_in_usd": "1",
+        "base_token_price_usd": "123.4"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "x",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "orca",
+      "type": "dex",
+      "attributes": {
+        "name": "Orca"
+      }
+    },
+    {
+      "id": "raydium",
+      "type": "dex",
+      "attributes": {
+        "name": "Raydium"
+      }
+    }
+  ]
+}
