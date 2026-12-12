@@ -19,7 +19,7 @@ export interface ExportOptions {
 }
 
 export const LIMITATIONS: string[] = [
-  "DEX-only: centralised-exchange volume is not included, so capacity is understated for tokens that trade mainly on CEXs and should not be quoted as total market capacity.",
+  "DEX material pools only: volume is the disclosed material-pool set (see pools and coverage), not all DEX activity; centralised-exchange volume is not included, so capacity is understated for tokens that trade mainly on CEXs and should not be quoted as total market capacity.",
   "Historical traded volume is not liquidity depth. This check makes no slippage, price-impact, or executable-price claim.",
   "No prediction: the last 30 closed UTC days may not resemble the execution window. A consistent verdict is arithmetic consistency with that window, not a guarantee the buyback can be completed.",
   "Reported DEX volume can include wash or incentivised trading; the participation cap is the proposal's own self-imposed limit, not a measured safe rate.",
@@ -32,10 +32,10 @@ export const METHODOLOGY: string[] = [
   "Window: 30 closed UTC days of DEX volume. The current, still-open UTC day is never used.",
   "Pools: at most 10 candidates from CoinGecko's h24_volume_usd_desc listing (mint as base or quote); material pools are the smallest descending-30-day-volume set first reaching at least 95% of candidate volume, non-material candidates are named in provenance exclusions, and pool shares are shares of candidate volume.",
   `Fail closed: fewer than ${MIN_VALID_DAYS} valid volume days, a non-positive basis, or invalid inputs produce no verdict.`,
-  "Bases: mean and median of valid daily volume; stress = 50% of the median (the median already discards spike days, so halving it stresses a typical day rather than a spike-inflated average).",
+  "Bases are scenarios, not expected totals: mean x duration is the aggregate only if the observed 30-day distribution repeated; median x duration is a typical-day scenario and stress (50% of the median) a half-typical-day one. Comparing them exposes how much the terms depend on above-median and spike days.",
   "Daily capacity = basis daily volume x participation cap. Maximum consistent budget = daily capacity x duration. Minimum days = ceil(budget / daily capacity), whole days rounded up. Required participation = budget / (duration x basis daily volume).",
-  "Maximum price never upgrades a verdict. If the snapshot price is already above the proposal's own cap, the proposal is inconsistent because it cannot start today on its own terms; the closed-day close screen is informative only. The token aggregate close is the largest material pool's close, kept only when that pool's metadata contains the mint and its most recent candle was within 25% of the token price at capture.",
-  "Capture rounding once (pool-day volumes to cents, closes to 8 decimal places, shares to 4); app arithmetic then runs at full precision on those stored values, with rounding only at display. Comparisons allow a relative tolerance of 1e-9.",
+  "Maximum price never upgrades a verdict. If the snapshot price is already above the proposal's own cap, the proposal is inconsistent because its terms did not permit starting at that captured price; the closed-day close screen is informative only. The token aggregate close is the largest material pool's close, kept only when that pool's metadata contains the mint and its most recent candle was within 25% of the token price at capture.",
+  "Capture rounding once (pool-day volumes to cents, closes to 8 decimal places, shares to 4); app arithmetic then runs at full precision on those stored values, with rounding only at display. Comparisons allow a relative tolerance of 1e-9, plus a half-cent allowance for a budget typed as the maximum displayed to cents. Missing days contribute zero only to observed-volume pool ranking and shares (subject to rounding); aggregate missing days stay null and are excluded from bases.",
 ];
 
 const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -93,7 +93,7 @@ export function proposalMarkdown(
     `| Missing days | ${a.missingDays.length ? a.missingDays.join(", ") : "none"} |`,
     `| Partial days | ${a.partialDays.length ? a.partialDays.join(", ") : "none"} |`,
     "",
-    "## Sensitivity",
+    "## Sensitivity (volume only)",
     "",
     "| Basis | Daily volume | Daily capacity | Max budget | Minimum days |",
     "| --- | --- | --- | --- | --- |",
@@ -129,7 +129,7 @@ export function proposalMarkdown(
         )
       : ["| none | — | — | — | — |"]),
     "",
-    `Coverage: ${token.coverage.materialPoolCount} material pool(s) of ${token.coverage.poolsConsidered} considered${token.coverage.materialSharePct === null ? "" : `, ${formatPct(token.coverage.materialSharePct, 1)} of considered volume`}. Window ${formatDate(token.provenance.windowStart)} to ${formatDate(token.provenance.windowEnd)} (UTC, closed days only).`,
+    `Original material-set coverage: ${token.coverage.materialPoolCount} material pool(s) of ${token.coverage.poolsConsidered} considered${token.coverage.materialSharePct === null ? "" : `, ${formatPct(token.coverage.materialSharePct, 1)} of considered volume`}. Window ${formatDate(token.provenance.windowStart)} to ${formatDate(token.provenance.windowEnd)} (UTC, closed days only).`,
     "",
     "## Methodology",
     "",
@@ -150,7 +150,7 @@ export function proposalMarkdown(
       ? `- Reconciliation: pool sum ${formatUsdFull(token.reconciliation.poolVolume30dUsd)} vs token-level ${formatUsdFull(token.reconciliation.tokenVolume30dUsd)} (${token.reconciliation.differencePct === null ? MISSING : formatPct(token.reconciliation.differencePct)}). ${token.reconciliation.note}`
       : "- Reconciliation: no independent token-level 30-day total was available.",
     "",
-    "Data by [CoinGecko](https://www.coingecko.com) (onchain DEX data).",
+    "Data by CoinGecko API (https://www.coingecko.com), onchain DEX data. Verdicts and all derived numbers are Buyback Pace calculations, not CoinGecko fields.",
     "",
     "_Disclaimer: this appendix checks arithmetic consistency with historical DEX volume only. It is not financial advice, not a slippage or price-impact estimate, and not a guarantee that any buyback can be executed at any price or within any period._",
     "",
@@ -172,7 +172,8 @@ export function provenanceObject(
     capturedAt: opts.capturedAt,
     source: opts.source,
     snapshotOrLive: opts.snapshotOrLive,
-    attribution: "Data by CoinGecko (https://www.coingecko.com), onchain DEX data.",
+    attribution:
+      "Data by CoinGecko API (https://www.coingecko.com), onchain DEX data. Verdicts and all derived numbers are Buyback Pace calculations, not CoinGecko fields.",
     disclaimer:
       "Arithmetic consistency with historical DEX volume only. Not financial advice, not a slippage or price-impact estimate, and not a guarantee of execution.",
     token: {

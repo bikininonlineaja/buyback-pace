@@ -476,3 +476,36 @@ describe("route", () => {
     expect(body.message).toMatch(/snapshot still works/);
   });
 });
+
+describe("lookup resilience", () => {
+  beforeEach(() => clearTokenCache());
+  it("concurrent requests for one mint share one upstream lookup", async () => {
+    let calls = 0;
+    const slow = (async (url: string | URL) => {
+      calls += 1;
+      await new Promise((r) => setTimeout(r, 15));
+      return happyHandler(String(url));
+    }) as unknown as typeof fetch;
+    const [a, b] = await Promise.all([
+      getTokenSnapshot(MINT, "k", { fetchFn: slow, now: NOW }),
+      getTokenSnapshot(MINT, "k", { fetchFn: slow, now: NOW }),
+    ]);
+    expect(a.token.symbol).toBe(b.token.symbol);
+    expect(calls).toBe(4); // token + pools + 2 pool OHLCV, once
+  });
+  it("timeout stays armed through JSON parsing", async () => {
+    const stalled = (async (_url: string | URL, init?: RequestInit) => ({
+      status: 200,
+      ok: true,
+      json: () =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () =>
+            reject(Object.assign(new Error("aborted"), { name: "AbortError" })),
+          );
+        }),
+    })) as unknown as typeof fetch;
+    await expect(
+      fetchTokenSnapshot(MINT, "k", { fetchFn: stalled, now: NOW, deadlineMs: 30 }),
+    ).rejects.toMatchObject({ status: 504, code: "upstream_timeout" });
+  });
+});

@@ -10,7 +10,7 @@
  *   traded volume is not order-book / AMM depth.
  * - No prediction that future volume will resemble the window, and no
  *   guarantee that a "consistent" proposal can actually be completed.
- * - DEX-only. Centralised-exchange volume is not in the input data.
+ * - DEX material pools only. Centralised-exchange volume is not in the input data.
  *
  * Methodology decisions (documented here so UI, exports, and docs can quote
  * one source of truth):
@@ -25,8 +25,9 @@
  *
  * 2. Maximum price. A max price can never turn volume arithmetic into an
  *    execution guarantee, so it never upgrades a verdict. But if the
- *    snapshot price is already above the proposal's own cap, the proposal
- *    cannot start today on its own terms, so the verdict is "inconsistent"
+ *    captured price was already above the proposal's own cap, the terms
+ *    did not permit starting at that captured price, so the verdict is
+ *    "inconsistent"
  *    with an explicit reason — only when a snapshot price actually exists.
  *    The closed-day close screen is purely informative (how many recent
  *    closes were at or below the cap); it never changes the verdict.
@@ -37,9 +38,15 @@
  *
  * 4. No intermediate rounding. All arithmetic is full-precision; rounding
  *    happens only at display time (see lib/format.ts). The single tolerance
- *    is a relative epsilon of 1e-9 on budget-vs-capacity and price-vs-cap
- *    comparisons, so a budget typed as exactly the displayed maximum is not
- *    rejected by floating-point noise.
+ *    is a relative epsilon of 1e-9, plus a half-cent allowance on
+ *    budget-vs-capacity comparisons, so a budget typed as exactly the
+ *    maximum displayed to cents is not rejected by display rounding.
+ *
+ * 5. Bases are scenarios, not expected totals. Mean x duration is the
+ *    aggregate only if the observed distribution repeated; median (and
+ *    stress) x duration asks what a run of typical (or half-typical) days
+ *    would allow. Comparing them exposes dependence on above-median and
+ *    spike days; none is a forecast.
  */
 
 import type {
@@ -55,6 +62,57 @@ export const MIN_VALID_DAYS = 20;
 
 /** Relative tolerance for budget/capacity and price/cap comparisons. */
 export const RELATIVE_EPSILON = 1e-9;
+
+/** Half a cent: the most a maximum displayed to cents can overstate itself. */
+export const DISPLAY_CENT_TOLERANCE_USD = 0.005;
+
+/** Generous UI bounds; anything beyond them is a typo, not a proposal. */
+export const MAX_BUDGET_USD = 1_000_000_000_000;
+export const MAX_PRICE_USD = 1_000_000_000;
+
+/**
+ * Strict decimal input. Accepts plain digits, a decimal point, properly
+ * grouped thousands commas, and one leading "$" or trailing "%". Rejects
+ * (as NaN) "2,5" (never silently 25), Infinity, exponents, hex, embedded
+ * spaces, and anything else Number() would quietly reinterpret.
+ */
+export function parseProposalNumber(raw: string): number {
+  let s = raw.trim();
+  if (s.startsWith("$")) s = s.slice(1).trim();
+  else if (s.endsWith("%")) s = s.slice(0, -1).trim();
+  const plain = /^-?(?:\d+(?:\.\d+)?|\.\d+)$/;
+  const grouped = /^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+  if (!plain.test(s) && !grouped.test(s)) return Number.NaN;
+  const n = Number(s.replaceAll(",", ""));
+  return Number.isFinite(n) ? n : Number.NaN;
+}
+
+/** True once a closed-day window no longer ends yesterday in UTC. */
+export function windowIsStale(windowEnd: string, now: Date): boolean {
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const yesterday = new Date(todayUtc - 86_400_000).toISOString().slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(windowEnd) && windowEnd < yesterday;
+}
+
+function budgetToleranceUsd(referenceUsd: number): number {
+  return DISPLAY_CENT_TOLERANCE_USD + Math.abs(referenceUsd) * RELATIVE_EPSILON;
+}
+
+/** Shared budget-vs-capacity comparison (engine, sensitivity cards, UI). */
+export function budgetFitsCapacity(budgetUsd: number, capacityUsd: number): boolean {
+  return (
+    Number.isFinite(budgetUsd) &&
+    Number.isFinite(capacityUsd) &&
+    budgetUsd <= capacityUsd + budgetToleranceUsd(capacityUsd)
+  );
+}
+
+function minimumDaysFor(budgetUsd: number, dailyCapacityUsd: number): number {
+  // Same tolerance as the fit check, so the displayed maximum needs the
+  // stated duration, not one extra day created by cent rounding.
+  const effective = Math.max(0, budgetUsd - budgetToleranceUsd(budgetUsd));
+  return Math.max(1, Math.ceil(effective / dailyCapacityUsd));
+}
 
 export type Verdict = "consistent" | "inconsistent" | "insufficient-data";
 
@@ -205,8 +263,8 @@ export function aggregatePools(
 
 function validateInput(input: ProposalInput): string[] {
   const problems: string[] = [];
-  if (!Number.isFinite(input.budgetUsd) || input.budgetUsd <= 0) {
-    problems.push("Budget must be a finite number greater than zero.");
+  if (!Number.isFinite(input.budgetUsd) || input.budgetUsd <= 0 || input.budgetUsd > MAX_BUDGET_USD) {
+    problems.push("Budget must be a finite number greater than zero and at most $1 trillion.");
   }
   if (!Number.isFinite(input.durationDays) || input.durationDays < 1) {
     problems.push("Duration must be a finite number of at least 1 day.");
@@ -226,9 +284,9 @@ function validateInput(input: ProposalInput): string[] {
   if (
     input.maxPriceUsd !== undefined &&
     input.maxPriceUsd !== null &&
-    !isValidPrice(input.maxPriceUsd)
+    (!isValidPrice(input.maxPriceUsd) || input.maxPriceUsd > MAX_PRICE_USD)
   ) {
-    problems.push("Maximum price, when given, must be a finite number greater than zero.");
+    problems.push("Maximum price, when given, must be a finite number greater than zero and at most $1 billion.");
   }
   return problems;
 }
@@ -254,7 +312,7 @@ function sensitivityRow(
     dailyVolumeUsd,
     dailyCapacityUsd,
     maxBudgetUsd: dailyCapacityUsd * input.durationDays,
-    minimumDaysNeeded: Math.ceil(input.budgetUsd / dailyCapacityUsd),
+    minimumDaysNeeded: minimumDaysFor(input.budgetUsd, dailyCapacityUsd),
   };
 }
 
@@ -400,12 +458,11 @@ export function assessProposal(
   const dailyCapacityUsd =
     basisDailyVolumeUsd * (input.participationCapPct / 100);
   const maxConsistentBudgetUsd = dailyCapacityUsd * input.durationDays;
-  const minimumDaysNeeded = Math.ceil(input.budgetUsd / dailyCapacityUsd);
+  const minimumDaysNeeded = minimumDaysFor(input.budgetUsd, dailyCapacityUsd);
   const requiredParticipationPct =
     (input.budgetUsd / (input.durationDays * basisDailyVolumeUsd)) * 100;
 
-  const fitsVolume =
-    input.budgetUsd <= maxConsistentBudgetUsd * (1 + RELATIVE_EPSILON);
+  const fitsVolume = budgetFitsCapacity(input.budgetUsd, maxConsistentBudgetUsd);
   const snapshotAboveCap = priceScreen?.snapshotWithinCap === false;
 
   if (fitsVolume) {
@@ -419,7 +476,7 @@ export function assessProposal(
   }
   if (snapshotAboveCap) {
     reasons.push(
-      "The snapshot price is already above the proposal's own maximum price, so the proposal cannot start today on its own terms. The closed-day close screen is informative only and does not change this.",
+      "The captured price was already above the proposal's own maximum price, so the terms did not permit starting at that captured price. The closed-day close screen is informative only and does not change this.",
     );
   }
   if (partialDays.length > 0) {

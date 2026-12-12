@@ -75,11 +75,15 @@ describe("exports", () => {
   });
   it("markdown cannot shed limitations, attribution or disclaimer", () => {
     const md = proposalMarkdown(token, input, assessment, opts);
-    expect(md).toMatch(/DEX-only/);
+    expect(md).toMatch(/DEX material pools only/);
     expect(md).toMatch(/not liquidity depth/);
     expect(md).toMatch(/no slippage/i);
     expect(md).toMatch(/not a guarantee/);
-    expect(md).toContain("Data by [CoinGecko](https://www.coingecko.com)");
+    expect(md).toContain("Data by CoinGecko API");
+    expect(md).toMatch(/derived numbers are Buyback Pace calculations/);
+    expect(md).toContain("Sensitivity (volume only)");
+    expect(md).toMatch(/typical-day scenario, not an expected total|typical-day scenario/);
+    expect(md).toContain("Original material-set coverage");
     expect(md).toMatch(/committed snapshot/);
     expect(md).toContain("GET /onchain/networks/solana/tokens/{mint}/pools");
   });
@@ -88,8 +92,8 @@ describe("exports", () => {
     expect(parsed.assessment.verdict).toBe("inconsistent");
     expect(parsed.assessment.maxConsistentBudgetUsd).toBe(1_500_000);
     expect(parsed.input).toEqual(input);
-    expect(parsed.limitations.join(" ")).toMatch(/DEX-only/);
-    expect(parsed.attribution).toMatch(/CoinGecko/);
+    expect(parsed.limitations.join(" ")).toMatch(/DEX material pools only/);
+    expect(parsed.attribution).toMatch(/Data by CoinGecko API.*Buyback Pace calculations/);
     expect(parsed.disclaimer).toMatch(/not a guarantee of execution/i);
     expect(parsed.token.pools).toHaveLength(1);
     expect(parsed.methodology.join(" ")).toMatch(/50% of the median/);

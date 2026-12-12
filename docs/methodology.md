@@ -21,7 +21,8 @@ Data by CoinGecko API. Endpoint and rules references are in
   API returns a partial candle for it.
 - Daily candles must open at 00:00 UTC; a candle that does not is ignored
   rather than shifted into a day.
-- The bundled snapshot was captured 2026-12-12T07:14:27Z and covers
+- The bundled snapshot file is timestamped 2026-12-12T07:14:27Z (ORCA
+  07:14:27Z, JUP 07:14:33Z, RAY 07:14:39Z) and covers
   **2026-11-12 to 2026-12-11 UTC** for ORCA, JUP, and RAY.
 - Durations are calendar days. Where an example says "24 months", it means
   **730 days**, stated explicitly; there is no hidden month length.
@@ -36,8 +37,11 @@ Data by CoinGecko API. Endpoint and rules references are in
 3. **Material pools** are the smallest set of candidates, in descending
    30-day USD volume, whose cumulative volume first reaches **at least 95%
    of candidate 30-day volume**. `materialSharePct` is that cumulative share,
-   and each pool's `sharePct` is its share of *candidate* volume, so material
-   shares sum to `materialSharePct` — not to 100%.
+   and each pool's `sharePct` is its share of *candidate* observed volume, so
+   material shares sum to `materialSharePct` subject to 4-decimal rounding —
+   not to 100%. Missing days contribute zero only to this observed-volume
+   ranking and these shares; they are never zero-filled in an aggregate day
+   or a basis (below).
 4. Non-material candidates are named, with their 30-day volume and share, in
    each token's provenance `exclusions`. Pools beyond the top 10 by 24-hour
    volume at capture were not fetched at all.
@@ -111,6 +115,14 @@ count and are shown, they are not zero-filled.
   typical day prints only half its usual volume. It is a stated scenario, not
   a forecast or a confidence interval.
 
+All three are scenarios, not expected totals. Mean x duration is the
+aggregate only if the observed 30-day distribution, spike days included,
+repeated at a similar rate. Median x duration is a run of typical days — it
+is not the expected total of a real window, which would include above- and
+below-median days — and stress is a half-typical-day run. The comparison is
+the point: a proposal that fits only on the mean depends on above-median and
+spike days showing up again.
+
 With basis daily volume `V`, participation cap `c` (percent), budget `B`, and
 duration `D` days:
 
@@ -161,8 +173,8 @@ are not used anywhere in the product.
   capacity is **not** haircut by the price screen, and the screen never
   upgrades a verdict.
 - The one hard use of price: if a snapshot price exists and is already above
-  the proposal's own cap, the proposal cannot start today on its own terms,
-  and the verdict says so explicitly. Snapshot price is a point-in-time API
+  the proposal's own cap, the terms did not permit starting at that captured
+  price, and the verdict says so explicitly. Snapshot price is a point-in-time API
   field, not a quote.
 
 ## Reconciliation
@@ -180,9 +192,10 @@ that.
 Snapshot pool-day volumes are rounded to cents, closes to 8 decimal places,
 and shares to 4 decimal places, once, at capture. App arithmetic then runs at
 full precision on those stored values with no intermediate rounding; rounding
-happens only at display. The single comparison tolerance is a relative epsilon
-of 1e-9, so a budget typed as exactly the displayed maximum is not rejected by
-floating-point noise.
+happens only at display. Comparisons allow a relative epsilon of 1e-9, plus a
+half-cent allowance on budget-vs-capacity, so a budget typed as exactly the
+maximum displayed to cents is not rejected by display rounding (and does not
+gain a spurious extra day).
 
 ## Custom mints, fail closed
 
@@ -208,7 +221,7 @@ Every token carries `capturedAt`, its window start/end, the endpoint paths used
 (paths only, no credentials), notes, and exclusions; `priceAsOf` is when the
 token record was read. The presets are a **snapshot, not a live feed**: the
 capture time is shown wherever the data is, and once the window's last day is
-no longer yesterday in UTC the data should be read as stale for a live
+no longer yesterday in UTC the app badges it dated/stale for a live
 decision — still valid as a dated, reproducible example, but not current.
 Numbers are never hand-edited: a maintainer with their own CoinGecko access
 can capture a fresh snapshot under the same rules. Note that
@@ -216,8 +229,8 @@ can capture a fresh snapshot under the same rules. Note that
 environment, where CoinGecko access went through that environment's connected
 credential surrogate — it is **not** a turnkey recapture path for a reader
 with an ordinary API key, and it is not claimed to run as-is outside that
-environment. What a reader or judge can do without it: verify every derived
-number from the committed snapshot and its provenance (pool days re-add to
+environment. What a reader or judge can do without it: recompute the derived
+numbers from the committed snapshot and its provenance (pool days re-add to
 the aggregate, shares and coverage are stated, endpoints and exclusions are
 listed), and, when a server-side CoinGecko key is configured on the
 deployment, use the live custom-mint route, which applies the same window,
@@ -225,8 +238,10 @@ candidate, material-pool, zero-versus-missing, and close rules.
 
 ## Limitations
 
-- **DEX-only.** Centralized-exchange volume, OTC, and any venue CoinGecko does
-  not track on Solana are absent. A treasury that would really buy on a CEX is
+- **DEX material pools only.** Volume is the disclosed material-pool set
+  (e.g. ORCA 5 pools, 95.3101% of 10 candidates), not all DEX activity;
+  centralized-exchange volume, OTC, and any venue CoinGecko does not track on
+  Solana are absent. A treasury that would really buy on a CEX is
   looking at the wrong denominator.
 - **Volume is not depth.** Historical traded volume does not say how much can
   be bought at or near a price, and this product estimates no slippage or

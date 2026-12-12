@@ -6,29 +6,29 @@
 
 That is the question Buyback Pace answers — before the vote, while the terms can still be changed.
 
-A token-buyback proposal usually arrives with four numbers that each sound reasonable on their own: a budget, a deadline, a self-imposed participation cap ("we will never be more than 2% of daily volume"), and sometimes a maximum price. Whether all four can be true at the same time is a separate question. It is cheap to check before a vote and expensive to discover afterwards, when a treasury is already committed and voters were sold a schedule the market never supported.
+When a token-buyback proposal specifies a budget, a deadline, a self-imposed participation cap ("we will never be more than 2% of daily volume"), and sometimes a maximum price, each number can sound reasonable on its own. Whether they can all be true at the same time is a separate question. It is cheap to check before a vote and expensive to discover afterwards, when a treasury is already committed and voters were sold a schedule the market never supported.
 
 Buyback Pace is a **pre-vote consistency checker and stress test** for Solana token-buyback proposals. It tests the proposal's own terms against the token's recent Solana DEX volume from the CoinGecko API, on three volume bases, and shows exactly where the terms stop fitting — and by how much.
 
 **Live demo: https://buyback-pace.vercel.app**
 
-No wallet. No execution. No forecast. Every figure traceable.
+No wallet. No execution. No forecast. Provenance and limitations shown with the figures.
 
 Data by Coingecko API. The verdicts, bases, capacities, and every other derived number in this app are computed by Buyback Pace; they are our calculations, not CoinGecko fields.
 
 ## The case file: one proposal, three answers
 
-Take a plainly **hypothetical** ORCA proposal — not a real ORCA proposal — of **$10,000,000 over 730 days, capped at 2% of daily DEX volume**. Judged against the bundled CoinGecko snapshot (30 closed UTC days, 2026-11-12 to 2026-12-11, Solana DEX-only, captured 2026-12-12T07:14:27Z), the same terms give three different answers:
+Take a plainly **hypothetical** ORCA case — not a real ORCA proposal, and not evidence that any DAO made a mistake — of **$10,000,000 over 730 days, capped at 2% of daily volume**. The $10M is deliberately illustrative, sized near the mean-scenario capacity so the disagreement is visible. Volume here is the disclosed material-pool set (ORCA: 5 pools, 95.3101% of 10 candidates), not all DEX activity. Judged against the bundled CoinGecko snapshot (30 closed UTC days, 2026-11-12 to 2026-12-11, ORCA captured 2026-12-12T07:14:27Z), the same terms give three scenario answers:
 
-| Volume basis | Daily volume | What 2% allows over 730 days | Days the $10M needs | Verdict |
+| Volume scenario | Daily volume | 2% scenario capacity over 730 days | Days the $10M needs in that scenario | Verdict |
 |---|---:|---:|---:|---|
 | Mean | $731,817.46 | $10,684,534.88 | 684 | Fits |
 | **Median** | **$536,648.25** | **$7,835,064.52** | **932** | **INCONSISTENT** |
 | Stress (50% of median) | $268,324.13 | $3,917,532.26 | 1,864 | INCONSISTENT |
 
-Why the gap? One day in that window printed $3,579,576.52 — more than six typical days combined. Spike days pull the mean up until the proposal looks affordable; the median day tells a different story. On the median, finishing on time would require about **2.55% of daily volume every day**, against the proposal's own 2% cap. The mean lets this proposal claim $6.77M more than the stress basis. Which day counts as normal is the whole argument — and the flattering number is the one a proposal author is tempted to quote.
+These are scenarios, not expected totals. Mean × 730 is the aggregate only if the observed 30-day distribution — spike days included — repeated; median × 730 is a run of typical days, and stress is half-typical. One day in that window printed $3,579,576.52, more than six median days combined, so the mean fit depends on above-median and spike days showing up again at a similar rate. In the median scenario, finishing on time would require about **2.55% of that daily volume**, against the 2% cap. The mean scenario allows $6.77M more than stress. The product's job is to expose that dependence before a vote, not to predict which scenario will happen.
 
-Buyback Pace puts all three numbers on the same page, with the 30 days behind them, so voters can see the argument instead of inheriting it.
+Buyback Pace puts all three scenarios on the same page, with the 30 days behind them, so voters can see the dependence instead of inheriting a single average.
 
 ![Buyback Pace on desktop: the hypothetical ORCA proposal, 730 days promised, 932 days needed, verdict INCONSISTENT](docs/screenshots/desktop.svg)
 
@@ -39,6 +39,8 @@ Buyback Pace puts all three numbers on the same page, with the 30 days behind th
 - **DAO treasury teams** drafting a buyback, who need to know whether their budget, deadline, and participation cap can coexist before they publish them.
 - **Voters and delegates** handed a proposal sized off "average volume," who want the median and stress answers next to the flattering one.
 - **Proposal authors** who would rather attach a reproducible appendix — terms, bases, pools, provenance, limitations — than ask voters to trust a screenshot of a chart.
+
+Demand is honestly episodic and high-stakes: a treasury needs this when a buyback is being drafted or voted on, not every day. This is a new hackathon build; no users or traction are claimed.
 
 ## How it works
 
@@ -72,24 +74,24 @@ Full version, including recomputed figures and capture-time coverage checks: [`d
 
 - **Window:** the 30 most recent **closed** UTC calendar days. The still-open current day is never included. Durations are calendar days; "2 years" means 730 days, stated explicitly.
 - **Pools:** material pools are the smallest set of candidates, in descending 30-day USD volume, first reaching at least 95% of candidate volume (ORCA 5 of 10 pools, 95.3101%; JUP 7 of 10, 96.3115%; RAY 5 of 10, 97.8107%). Non-material candidates are named in provenance exclusions, not silently dropped.
-- **Zero is not missing:** a returned 0 is a zero-volume day with no close; an absent candle is missing, never imputed; an aggregate day is null if any material pool is missing it, because a partial sum would silently understate volume.
-- **Three bases, always:** mean, median, and stress = **50% of the median** (the median already discards spikes, so halving it stresses a typical day rather than a spike-inflated average). Stress is a stated scenario, not a forecast or a confidence interval.
-- **Arithmetic:** daily capacity = basis volume × cap; maximum consistent budget = daily capacity × duration; minimum days = `ceil(budget / daily capacity)`; required participation = budget ÷ (duration × basis volume). Snapshot values are rounded once at capture (see the full methodology); app arithmetic then runs at full precision on those stored values, with rounding at display and one relative tolerance of 1e-9.
-- **Maximum price is a screen, not a forecast:** it reports how many closed days closed at or below the cap and never upgrades a verdict. Its one hard use: if the snapshot price is already above the proposal's own cap, the proposal cannot start today on its own terms, and the verdict says so.
+- **Zero is not missing:** a returned 0 is a zero-volume day with no close; an absent candle is missing, never imputed; an aggregate day is null if any material pool is missing it, because a partial sum would silently understate volume. Missing days contribute zero only to observed-volume pool ranking and shares, and shares are subject to rounding.
+- **Three scenarios, always:** mean (the aggregate only if the observed distribution repeated), median (a typical-day run, not an expected total), and stress = **50% of the median**. None is a forecast or a confidence interval; together they show dependence on spike days.
+- **Arithmetic:** daily capacity = basis volume × cap; maximum consistent budget = daily capacity × duration; minimum days = `ceil(budget / daily capacity)`; required participation = budget ÷ (duration × basis volume). Snapshot values are rounded once at capture (see the full methodology); app arithmetic then runs at full precision on those stored values, with rounding at display, a relative tolerance of 1e-9, and a half-cent allowance for a budget typed as the maximum displayed to cents.
+- **Maximum price is a screen, not a forecast:** it reports how many closed days closed at or below the cap and never upgrades a verdict. Its one hard use: if the captured price was already above the proposal's own cap, the terms did not permit starting at that captured price, and the verdict says so.
 - **Fail closed:** fewer than 20 valid volume days, a non-positive basis, or invalid inputs produce "insufficient data" with no derived capacity — never a guess.
 
 ## Limitations
 
 These are part of the product, not fine print. Read them before quoting any number from this app.
 
-- **DEX-only.** Centralized-exchange volume, OTC, and any venue CoinGecko does not track on Solana are absent. A treasury that would really buy on a CEX is looking at the wrong denominator.
+- **DEX material pools only.** Volume is the disclosed material-pool set, not all DEX activity; centralized-exchange volume, OTC, and any venue CoinGecko does not track on Solana are absent. A treasury that would really buy on a CEX is looking at the wrong denominator.
 - **Volume is not depth.** Historical traded volume does not say how much can be bought at or near a price. This product makes **no slippage, price-impact, or executable-price claim**, anywhere.
 - **No prediction, no guarantee.** Past volume, a stress haircut, and a close screen do not bound future volume or price. "Consistent" means only that the proposal's own numbers do not contradict the stated historical basis; a consistent proposal can still fail.
 - **Reported volume may not all be economic.** Wash trading, incentive-farmed volume, and proprietary-AMM flow can be present; nothing here detects or removes them. Pool-level rows are shown so a reader can deselect a pool they do not trust.
 - **Pools are selected from current activity** (top 10 by 24-hour volume at capture), so a pool that traded heavily earlier in the window but was quiet at capture can be absent.
 - **The cap is static in the arithmetic and dynamic in reality** — the buyer's own flow changes the denominator, and none of that is modelled.
 - **30 days is a short, regime-dependent sample**, which is exactly why all three bases are shown instead of one number.
-- **The presets are a dated snapshot, not a live feed** (captured 2026-12-12T07:14:27Z; the capture time is shown with the verdict, token terms, provenance, and footer). Once the window's last day is no longer yesterday in UTC, read it as stale for a live decision — still valid as a reproducible example. The live custom-mint route is the current-data path: it is verified in production (see above), needs a server-side `COINGECKO_API_KEY`, and without one returns a tidy "unavailable" response while the snapshot tokens keep working.
+- **The presets are a dated snapshot, not a live feed** (snapshot file 2026-12-12T07:14:27Z; tokens captured 07:14:27Z–07:14:39Z, each shown with its verdict). Once the window's last day is no longer yesterday in UTC, the app badges it as dated/stale for a live decision — still valid as a reproducible example. The live custom-mint route is the current-data path: it is verified in production (see above), needs a server-side `COINGECKO_API_KEY`, and without one returns a tidy "unavailable" response while the snapshot tokens keep working.
 - Fees, treasury operations, taxes, and market-maker arrangements are out of scope. This is not financial advice.
 
 ## Roadmap
@@ -112,7 +114,7 @@ An honest note on `scripts/fetch_snapshot.py`: it is the maintainer's actual cap
 ## Tests
 
 ```bash
-npm test          # 65 tests, Vitest
+npm test          # 72 tests, Vitest
 npm run typecheck
 npm run lint
 npm run build

@@ -22,6 +22,8 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Server lookup deadline is 25s (lib/coingecko-server.ts); allow it to finish.
+export const maxDuration = 30;
 
 function errorResponse(
   status: number,

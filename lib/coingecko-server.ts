@@ -32,9 +32,10 @@
  * 20 valid closed days is an error, not a partial snapshot; 429 is passed
  * through without retries.
  *
- * NOT yet exercised against the live API: no deploy key was available when
- * this was written. Parsers are pure and fixture-tested against the
- * documented response shapes; live field drift is the residual risk.
+ * Exercised against the live API in production on 2026-12-12 (a live ORCA
+ * mint lookup returned the same closed window and verdict as the snapshot).
+ * Parsers stay pure and fixture-tested; upstream field drift remains a risk,
+ * so unexpected shapes fail closed rather than being guessed at.
  */
 
 import { MIN_VALID_DAYS } from "./calc";
@@ -46,6 +47,9 @@ export const MAX_POOLS_FETCHED = 10;
 export const MATERIAL_SHARE_PCT = 95;
 export const CACHE_TTL_MS = 10 * 60 * 1000;
 const TIMEOUT_MS = 10_000;
+/** Whole-lookup deadline, so sequential calls cannot stack 10s timeouts. */
+export const OVERALL_DEADLINE_MS = 25_000;
+export const MAX_CACHE_ENTRIES = 50;
 const CONCURRENCY = 4;
 
 /** Solana base58 address: 32-44 chars, no 0 O I l. */
@@ -315,41 +319,53 @@ async function fetchJson(
   path: string,
   apiKey: string,
   fetchFn: FetchFn,
+  deadlineAtMs: number,
 ): Promise<unknown> {
+  const remaining = deadlineAtMs - Date.now();
+  if (remaining <= 0) {
+    throw new CoinGeckoError(504, "upstream_timeout", "CoinGecko lookup did not finish in time.");
+  }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  let res: Response;
+  // The timer stays armed through body parsing: a response whose headers
+  // arrive but whose JSON stalls must time out too.
+  const timer = setTimeout(() => controller.abort(), Math.min(TIMEOUT_MS, remaining));
+  const timedOut = (err: unknown) => err instanceof Error && err.name === "AbortError";
   try {
-    res = await fetchFn(`${COINGECKO_BASE}${path}`, {
-      headers: { accept: "application/json", "x-cg-pro-api-key": apiKey },
-      redirect: "manual",
-      cache: "no-store",
-      signal: controller.signal,
-    });
-  } catch (err) {
-    if (err instanceof Error && err.name === "AbortError") {
-      throw new CoinGeckoError(504, "upstream_timeout", "CoinGecko did not respond within 10 seconds.");
+    let res: Response;
+    try {
+      res = await fetchFn(`${COINGECKO_BASE}${path}`, {
+        headers: { accept: "application/json", "x-cg-pro-api-key": apiKey },
+        redirect: "manual",
+        cache: "no-store",
+        signal: controller.signal,
+      });
+    } catch (err) {
+      if (timedOut(err)) {
+        throw new CoinGeckoError(504, "upstream_timeout", "CoinGecko did not respond in time.");
+      }
+      throw new CoinGeckoError(502, "upstream_unreachable", "CoinGecko could not be reached.");
     }
-    throw new CoinGeckoError(502, "upstream_unreachable", "CoinGecko could not be reached.");
+    if (res.status === 429) {
+      throw new CoinGeckoError(429, "rate_limited", "CoinGecko rate limit reached. Try again later; no retry was attempted.");
+    }
+    if (res.status === 404) {
+      throw new CoinGeckoError(404, "not_found", "CoinGecko has no onchain data for this mint or pool.");
+    }
+    if (!res.ok) {
+      // Includes redirects (manual) and auth failures. Upstream body is
+      // deliberately not echoed.
+      throw new CoinGeckoError(502, "upstream_error", `CoinGecko request failed (HTTP ${res.status}).`);
+    }
+    try {
+      return await res.json();
+    } catch (err) {
+      if (timedOut(err)) {
+        throw new CoinGeckoError(504, "upstream_timeout", "CoinGecko did not finish responding in time.");
+      }
+      throw new CoinGeckoError(502, "upstream_shape", "CoinGecko returned non-JSON data.");
+    }
   } finally {
     clearTimeout(timer);
-  }
-
-  if (res.status === 429) {
-    throw new CoinGeckoError(429, "rate_limited", "CoinGecko rate limit reached. Try again later; no retry was attempted.");
-  }
-  if (res.status === 404) {
-    throw new CoinGeckoError(404, "not_found", "CoinGecko has no onchain data for this mint or pool.");
-  }
-  if (!res.ok) {
-    // Includes redirects (manual) and auth failures. Upstream body is
-    // deliberately not echoed.
-    throw new CoinGeckoError(502, "upstream_error", `CoinGecko request failed (HTTP ${res.status}).`);
-  }
-  try {
-    return await res.json();
-  } catch {
-    throw new CoinGeckoError(502, "upstream_shape", "CoinGecko returned non-JSON data.");
   }
 }
 
@@ -375,6 +391,8 @@ async function mapLimit<T, R>(
 export interface FetchOptions {
   fetchFn?: FetchFn;
   now?: Date;
+  /** Whole-lookup deadline override (tests); default OVERALL_DEADLINE_MS. */
+  deadlineMs?: number;
 }
 
 export async function fetchTokenSnapshot(
@@ -389,16 +407,17 @@ export async function fetchTokenSnapshot(
   const now = opts.now ?? new Date();
   const capturedAt = now.toISOString();
   const dates = closedUtcDates(now);
+  const deadlineAtMs = Date.now() + (opts.deadlineMs ?? OVERALL_DEADLINE_MS);
   const enc = encodeURIComponent;
 
   const tokenPath = `/onchain/networks/solana/tokens/${enc(mint)}`;
   const poolsPath =
     `${tokenPath}/pools?include=base_token,quote_token,dex&page=1&sort=h24_volume_usd_desc`;
-  const parsed = parseTokenResponse(await fetchJson(tokenPath, apiKey, fetchFn), mint);
+  const parsed = parseTokenResponse(await fetchJson(tokenPath, apiKey, fetchFn, deadlineAtMs), mint);
   // Candidates: at most 10 pools, in the listing's h24_volume_usd_desc order,
   // keeping only pools where the mint is actually base or quote.
   const candidates = parsePoolsResponse(
-    await fetchJson(poolsPath, apiKey, fetchFn),
+    await fetchJson(poolsPath, apiKey, fetchFn, deadlineAtMs),
     mint,
   ).slice(0, MAX_POOLS_FETCHED);
   if (candidates.length === 0) {
@@ -415,7 +434,7 @@ export async function fetchTokenSnapshot(
     const path =
       `/onchain/networks/solana/pools/${enc(pool.address)}/ohlcv/day` +
       `?aggregate=1&limit=35&currency=usd&token=${enc(mint)}&include_empty_intervals=true`;
-    const ohlcv = parsePoolOhlcvDetailed(await fetchJson(path, apiKey, fetchFn), dates, {
+    const ohlcv = parsePoolOhlcvDetailed(await fetchJson(path, apiKey, fetchFn, deadlineAtMs), dates, {
       requestedToken: mint,
     });
     return {
@@ -514,7 +533,7 @@ export async function fetchTokenSnapshot(
   const notes: string[] = [
     "Live server-side fetch from CoinGecko onchain (DEX-only) data for this exact mint address; a familiar symbol proves nothing about an unverified mint.",
     `Candidates are the top pools by h24_volume_usd_desc at capture time (max ${MAX_POOLS_FETCHED}, mint as base or quote); material pools are the smallest descending-30-day-volume set reaching >=${MATERIAL_SHARE_PCT}% of candidate 30-day volume.`,
-    "sharePct is a pool's share of candidate (considered) 30-day volume, so material shares sum to materialSharePct.",
+    "sharePct is a pool's share of candidate (considered) 30-day observed volume, so material shares sum to materialSharePct subject to 4-decimal rounding. Missing days contribute zero only to that observed-volume ranking and those shares; aggregate days missing a material pool stay null.",
     "OHLCV requested in USD, oriented with token=<mint>, with include_empty_intervals=true: a returned 0 is the source's documented no-swap interval (zero volume, no close) and an absent candle is missing (null), never imputed. The aggregate day is null if any material pool is missing that day.",
     closeOk
       ? `Close screen from the largest material pool ${primary.pool.address} (${primary.pool.name}, ${primary.pool.dex}); its latest candle was within 25% of the token price at capture. Zero-volume days have no close.`
@@ -574,6 +593,7 @@ export async function fetchTokenSnapshot(
 // ---------- in-memory cache (per server instance) ----------
 
 const cache = new Map<string, { at: number; token: TokenSnapshot; capturedAt: string }>();
+const inFlight = new Map<string, Promise<{ token: TokenSnapshot; capturedAt: string; cached: boolean }>>();
 
 export async function getTokenSnapshot(
   mint: string,
@@ -585,12 +605,33 @@ export async function getTokenSnapshot(
   if (hit && nowMs - hit.at < CACHE_TTL_MS) {
     return { token: hit.token, capturedAt: hit.capturedAt, cached: true };
   }
-  const fresh = await fetchTokenSnapshot(mint, apiKey, opts);
-  cache.set(mint, { at: nowMs, ...fresh });
-  return { ...fresh, cached: false };
+  // Concurrent requests for one mint share a single upstream lookup.
+  const pending = inFlight.get(mint);
+  if (pending) return pending;
+  const request = (async () => {
+    const fresh = await fetchTokenSnapshot(mint, apiKey, opts);
+    for (const [key, entry] of cache) {
+      if (nowMs - entry.at >= CACHE_TTL_MS) cache.delete(key);
+    }
+    cache.delete(mint);
+    cache.set(mint, { at: nowMs, ...fresh });
+    while (cache.size > MAX_CACHE_ENTRIES) {
+      const oldest = cache.keys().next().value;
+      if (oldest === undefined) break;
+      cache.delete(oldest);
+    }
+    return { ...fresh, cached: false };
+  })();
+  inFlight.set(mint, request);
+  try {
+    return await request;
+  } finally {
+    if (inFlight.get(mint) === request) inFlight.delete(mint);
+  }
 }
 
 /** Test helper. */
 export function clearTokenCache(): void {
   cache.clear();
+  inFlight.clear();
 }

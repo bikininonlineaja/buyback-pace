@@ -15,7 +15,7 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], 
 export const metadata: Metadata = {
   title: "Buyback Pace — can this buyback keep all of its promises at once?",
   description:
-    "A pre-vote stress test for DAO buyback proposals: budget, deadline, participation cap and max price checked against closed-day Solana DEX volume from CoinGecko. DEX-only, no forecast, no execution.",
+    "A pre-vote stress test for DAO buyback proposals: budget, deadline, participation cap and max price checked against closed-day Solana DEX volume from CoinGecko. Disclosed DEX material pools, no forecast, no execution.",
   icons: { icon: "/favicon.svg" },
 };
 

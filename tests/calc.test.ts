@@ -3,8 +3,11 @@ import {
   aggregatePools,
   assessProposal,
   dailyVolumeBasis,
+  budgetFitsCapacity,
   mean,
   median,
+  parseProposalNumber,
+  windowIsStale,
 } from "@/lib/calc";
 import type { ProposalInput } from "@/lib/types";
 import { DATES, dailyFrom, flat, makeToken, poolFrom } from "./fixtures/builders";
@@ -234,5 +237,41 @@ describe("price screen", () => {
     expect(assessProposal(makeToken(), input()).priceScreen).toBeNull();
     const a = assessProposal(makeToken(), input({ maxPriceUsd: 5 }));
     expect(a.priceScreen?.shareWithinCapPct).toBeNull();
+  });
+});
+
+describe("strict input parsing, cents tolerance, staleness", () => {
+  it("accepts plain, grouped, $ and % forms only", () => {
+    expect(parseProposalNumber("10,000,000")).toBe(10_000_000);
+    expect(parseProposalNumber("$1,234.56")).toBe(1234.56);
+    expect(parseProposalNumber("2.5%")).toBe(2.5);
+    expect(parseProposalNumber(".5")).toBe(0.5);
+    for (const bad of ["2,5", "1,00", "Infinity", "1e9", "0x10", "1 000", "", "1..2", "$2%"]) {
+      expect(parseProposalNumber(bad), bad).toBeNaN();
+    }
+  });
+  it("a budget typed as the maximum displayed to cents still fits, in the stated days", () => {
+    // True maximum $100.005 over 1 day displays as $100.01 (cents).
+    const token = makeToken(flat(1000.05));
+    const a = assessProposal(token, input({ budgetUsd: 100.01, durationDays: 1, participationCapPct: 10 }));
+    expect(a.maxConsistentBudgetUsd).toBeCloseTo(100.005, 9);
+    expect(a.verdict).toBe("consistent");
+    expect(a.minimumDaysNeeded).toBe(1);
+    expect(budgetFitsCapacity(100.01, 100.005)).toBe(true);
+    expect(budgetFitsCapacity(100.02, 100.005)).toBe(false);
+  });
+  it("huge budgets and prices fail closed", () => {
+    expect(assessProposal(makeToken(), input({ budgetUsd: 2e12 })).verdict).toBe("insufficient-data");
+    expect(assessProposal(makeToken(), input({ maxPriceUsd: 2e9 })).verdict).toBe("insufficient-data");
+  });
+  it("window is stale only once it no longer ends yesterday UTC", () => {
+    expect(windowIsStale("2026-12-11", new Date("2026-12-12T23:59:00Z"))).toBe(false);
+    expect(windowIsStale("2026-12-11", new Date("2026-12-13T00:00:00Z"))).toBe(true);
+    expect(windowIsStale("junk", new Date("2026-12-13T00:00:00Z"))).toBe(false);
+  });
+  it("captured-price reason never claims it is today's price", () => {
+    const a = assessProposal(makeToken(flat(1_000_000), { priceUsd: 2.5 }), input({ maxPriceUsd: 2 }));
+    expect(a.reasons.join(" ")).toMatch(/captured price/);
+    expect(a.reasons.join(" ")).not.toMatch(/start today/);
   });
 });

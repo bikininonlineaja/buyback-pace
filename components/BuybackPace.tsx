@@ -1,7 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { assessProposal, type Assessment } from "@/lib/calc";
+import { useEffect, useMemo, useState } from "react";
+import {
+  assessProposal,
+  budgetFitsCapacity,
+  MAX_BUDGET_USD,
+  MAX_PRICE_USD,
+  parseProposalNumber,
+  windowIsStale,
+  type Assessment,
+} from "@/lib/calc";
 import type { ProposalInput, SnapshotFile, TokenSnapshot, VolumeBasis } from "@/lib/types";
 import VolumeChart from "./VolumeChart";
 import { LIMITATIONS, proposalMarkdown, provenanceJson } from "@/lib/export";
@@ -21,8 +29,8 @@ import {
 
 const BASES: VolumeBasis[] = ["mean", "median", "stress"];
 const BASIS_NOTE: Record<VolumeBasis, string> = {
-  mean: "The average closed day. A few spike days can pull it far above a typical day.",
-  median: "The middle closed day — half the window traded less than this.",
+  mean: "The average closed day. Over the duration it is the aggregate only if this distribution repeated; spike days pull it up.",
+  median: "The middle closed day. Over the duration this is a typical-day scenario, not an expected total.",
   stress: "50% of the median day — would the proposal still fit if a typical day printed half its usual volume?",
 };
 const BASIS_DEF: Record<VolumeBasis, string> = {
@@ -63,10 +71,6 @@ function suggestedBudget(token: TokenSnapshot, durationDays: number, capPct: num
   return 10_000_000;
 }
 
-function parseNum(s: string): number {
-  const cleaned = s.replace(/[$,\s%]/g, "");
-  return cleaned === "" ? NaN : Number(cleaned);
-}
 
 export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
   const presets = useMemo(() => {
@@ -95,6 +99,10 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
   const [maxPrice, setMaxPrice] = useState("");
   const [included, setIncluded] = useState<string[]>(() => initial?.pools.map((p) => p.address) ?? []);
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
+  // Set only after mount, so server and first client render always agree.
+  const [mountedAt, setMountedAt] = useState<Date | null>(null);
+  useEffect(() => setMountedAt(new Date()), []);
 
   const isCustom = selection === "custom" && customToken !== null;
   const token: TokenSnapshot | undefined = isCustom
@@ -115,18 +123,21 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
   const includedHere = included.filter((a) => token.pools.some((p) => p.address === a));
 
   /* ---- inputs, validated before the core ever sees them ---- */
-  const budgetUsd = parseNum(budget);
-  const durationDays = parseNum(duration);
-  const capPct = parseNum(cap);
-  const maxPriceUsd = maxPrice.trim() === "" ? null : parseNum(maxPrice);
+  const budgetUsd = parseProposalNumber(budget);
+  const durationDays = parseProposalNumber(duration);
+  const capPct = parseProposalNumber(cap);
+  const maxPriceUsd = maxPrice.trim() === "" ? null : parseProposalNumber(maxPrice);
   const errors = {
-    budget: !(budgetUsd > 0) ? "Enter a budget above $0." : null,
+    budget: !(budgetUsd > 0 && budgetUsd <= MAX_BUDGET_USD) ? "Enter a budget above $0, at most $1 trillion." : null,
     duration:
       !Number.isInteger(durationDays) || durationDays < 1 || durationDays > 3650
         ? "Whole days, 1 to 3,650."
         : null,
     cap: !(capPct > 0 && capPct <= 100) ? "A cap above 0% and at most 100%." : null,
-    maxPrice: maxPriceUsd !== null && !(maxPriceUsd > 0) ? "Leave blank, or enter a price above $0." : null,
+    maxPrice:
+      maxPriceUsd !== null && !(maxPriceUsd > 0 && maxPriceUsd <= MAX_PRICE_USD)
+        ? "Leave blank, or enter a price above $0 and at most $1 billion."
+        : null,
   };
   const input: ProposalInput | null = Object.values(errors).some(Boolean)
     ? null
@@ -180,6 +191,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
   }
 
   async function fetchCustom() {
+    if (fetching) return; // Enter and the button share this guard
     const m = mint.trim();
     if (!m) {
       setFetchError("Paste a Solana mint address first.");
@@ -187,8 +199,10 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
     }
     setFetching(true);
     setFetchError(null);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 30_000);
     try {
-      const res = await fetch(`/api/token?mint=${encodeURIComponent(m)}`);
+      const res = await fetch(`/api/token?mint=${encodeURIComponent(m)}`, { signal: controller.signal });
       const data = (await res.json().catch(() => null)) as {
         token?: TokenSnapshot;
         live?: boolean;
@@ -212,9 +226,14 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
       setCustomToken(data.token);
       setCustomCapturedAt(data.capturedAt ?? data.token.provenance.capturedAt);
       adoptToken(data.token, "custom");
-    } catch {
-      setFetchError("Could not reach the token service. The snapshot tokens still work.");
+    } catch (e) {
+      setFetchError(
+        e instanceof Error && e.name === "AbortError"
+          ? "The live lookup timed out. The snapshot tokens still work."
+          : "Could not reach the token service. The snapshot tokens still work.",
+      );
     } finally {
+      window.clearTimeout(timer);
       setFetching(false);
     }
   }
@@ -229,18 +248,25 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
   async function copyAppendix() {
     if (!input || !assessment) return;
     const text = proposalMarkdown(activeToken, input, assessment, exportOpts);
+    let ok = false;
     try {
       await navigator.clipboard.writeText(text);
+      ok = true;
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
       ta.remove();
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2600);
+    setCopied(ok);
+    setCopyFailed(!ok);
+    if (ok) window.setTimeout(() => setCopied(false), 2600);
   }
 
   function downloadJson() {
@@ -253,6 +279,15 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
     a.click();
     URL.revokeObjectURL(url);
   }
+
+  const stale = mountedAt !== null && windowIsStale(token.provenance.windowEnd, mountedAt);
+  const hypotheticalCase =
+    !isCustom &&
+    !budgetTouched &&
+    durationDays === 730 &&
+    capPct === 2 &&
+    maxPrice.trim() === "" &&
+    includedHere.length === token.pools.length;
 
   return (
     <main className="shell">
@@ -289,7 +324,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
             <p className="hero-assurances">
               <span>No forecast</span>
               <span>No execution</span>
-              <span>Every figure traceable</span>
+              <span>Provenance shown</span>
             </p>
           </div>
           <CaseFile
@@ -299,17 +334,30 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
             basis={basis}
             sourceLabel={sourceLabel}
             capturedAt={capturedAt}
+            hypothetical={hypotheticalCase}
           />
         </div>
       </header>
 
       <div className="workspace">
         {/* ============ verdict first, so the answer is never below the fold ============ */}
-        <section className="verdict-panel" aria-live="polite">
+        <section className="verdict-panel">
+          <p className="visually-hidden" aria-live="polite">
+            {assessment
+              ? `${VERDICT_LABEL[assessment.verdict]} on the ${BASIS_LABEL[basis].toLowerCase()} basis${assessment.minimumDaysNeeded !== null ? `, minimum ${days(assessment.minimumDaysNeeded)} days` : ""}.`
+              : "Check the proposal terms."}
+          </p>
           <p className="kicker">
             01 — The check · {token.symbol} · {BASIS_LABEL[basis]} basis · {sourceLabel},{" "}
             {utcStamp(capturedAt)}
           </p>
+
+          {stale ? (
+            <p className="stale-badge">
+              Dated data — this window ended {utcDate(token.provenance.windowEnd)} and is stale for a live
+              decision; it stays valid as a reproducible example.
+            </p>
+          ) : null}
 
           {!assessment ? (
             <>
@@ -440,6 +488,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 inputMode="decimal"
                 value={budget}
                 aria-invalid={Boolean(errors.budget)}
+                aria-describedby={errors.budget ? "budget-error" : undefined}
                 onChange={(e) => {
                   setBudget(e.target.value);
                   setBudgetTouched(true);
@@ -450,7 +499,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
               />
             </div>
             {errors.budget ? (
-              <p className="field-error">{errors.budget}</p>
+              <p className="field-error" id="budget-error">{errors.budget}</p>
             ) : (
               <p className="field-note">
                 {budgetTouched
@@ -483,12 +532,13 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                   inputMode="numeric"
                   value={duration}
                   aria-invalid={Boolean(errors.duration)}
+                  aria-describedby={errors.duration ? "duration-error" : undefined}
                   onChange={(e) => setDuration(e.target.value)}
                 />
                 <span>days</span>
               </span>
             </div>
-            {errors.duration ? <p className="field-error">{errors.duration}</p> : null}
+            {errors.duration ? <p className="field-error" id="duration-error">{errors.duration}</p> : null}
           </div>
 
           <div className="field">
@@ -514,13 +564,14 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                   inputMode="decimal"
                   value={cap}
                   aria-invalid={Boolean(errors.cap)}
+                  aria-describedby={errors.cap ? "cap-error" : undefined}
                   onChange={(e) => setCap(e.target.value)}
                 />
                 <span>%</span>
               </span>
             </div>
             {errors.cap ? (
-              <p className="field-error">{errors.cap}</p>
+              <p className="field-error" id="cap-error">{errors.cap}</p>
             ) : (
               <p className="field-note">The most of a day&rsquo;s DEX volume the buyback may be.</p>
             )}
@@ -560,6 +611,8 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                   if (e.key === "Enter") void fetchCustom();
                 }}
                 placeholder="Mint address"
+                aria-invalid={Boolean(fetchError)}
+                aria-describedby={fetchError ? "mint-error" : undefined}
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -568,7 +621,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
               </button>
             </div>
             {fetchError ? (
-              <p className="field-error" role="alert">
+              <p className="field-error" id="mint-error" role="alert">
                 {fetchError}
               </p>
             ) : (
@@ -589,11 +642,12 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 value={maxPrice}
                 placeholder={token.priceUsd !== null ? `e.g. ${usdPrice(token.priceUsd).replace("$", "")}` : "No cap"}
                 aria-invalid={Boolean(errors.maxPrice)}
+                aria-describedby={errors.maxPrice ? "max-price-error" : undefined}
                 onChange={(e) => setMaxPrice(e.target.value)}
               />
             </div>
             {errors.maxPrice ? (
-              <p className="field-error">{errors.maxPrice}</p>
+              <p className="field-error" id="max-price-error">{errors.maxPrice}</p>
             ) : (
               <p className="field-note">Screened against closed-day closes. A screen, not a forecast.</p>
             )}
@@ -665,8 +719,8 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 <p className="fineprint">
                   Mean {usdFull(assessment.meanDailyVolumeUsd)} a day · median{" "}
                   {usdFull(assessment.medianDailyVolumeUsd)} · stress {usdFull(assessment.stressDailyVolumeUsd)}.
-                  When those three disagree, the proposal&rsquo;s answer depends on which day it pretends is
-                  normal.
+                  When those three disagree, the answer depends on how much the terms rely on above-median and
+                  spike days.
                 </p>
               </section>
             </>
@@ -679,7 +733,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 {includedHere.length} of {token.pools.length} material pools included ·{" "}
                 {token.coverage.poolsConsidered} considered
                 {token.coverage.materialSharePct !== null
-                  ? ` · ${pct(token.coverage.materialSharePct, 1)} of considered volume`
+                  ? ` · original material set ${pct(token.coverage.materialSharePct, 1)} of considered volume`
                   : ""}
               </p>
             </div>
@@ -729,7 +783,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
               </ul>
             )}
             <p className="fineprint">
-              Shares are of candidate-pool volume, so material pools need not sum to 100%. Untick a pool and
+              Shares are of candidate-pool observed volume (subject to rounding), so material pools need not sum to 100%. Untick a pool and
               the whole check reruns without it — a verdict that only survives with one pool included is worth
               knowing about before the vote.
             </p>
@@ -751,6 +805,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 Download JSON
               </button>
             </div>
+            {copyFailed ? <p role="alert">Copying failed in this browser — download the JSON instead.</p> : null}
           </section>
 
           <section className="appendix">
@@ -770,14 +825,16 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
                 <p>
                   Volume is the sum of the included material pools for each closed UTC day in the window. The
                   day in progress is never used. Mean is the average of those days, median the middle day, and
-                  stress is 50% of the median — the median already discards spike days, so halving it stresses a
-                  typical day rather than a spike-inflated average. Three answers are always shown because
-                  picking one quietly is how proposals mislead. A returned zero is a zero-volume day; an absent candle is missing,
+                  stress is 50% of the median. These are scenarios, not expected totals: the mean over the
+                  duration is the aggregate only if the observed distribution repeated, while the median is a
+                  typical-day run — comparing them shows how much the terms depend on above-median and spike
+                  days. A returned zero is a zero-volume day; an absent candle is missing,
                   never imputed, and the material-pool aggregate is null for a day any material pool is missing.
                   Only a user-selected subset can be partial, and those days are flagged. Fewer than 20
                   usable closed days returns <em>insufficient data</em> instead of a confident number. A max
                   price never upgrades a verdict; if the captured price is already above the proposal&rsquo;s
-                  own cap, the proposal is inconsistent because it cannot start on its own terms.
+                  own cap, the proposal is inconsistent because its terms did not permit starting at that
+                  captured price.
                 </p>
                 <p>
                   The cap is applied to the basis day, not enforced day by day, so this is a consistency test
@@ -892,6 +949,7 @@ export default function BuybackPace({ snapshot }: { snapshot: SnapshotFile }) {
           <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">
             Data by CoinGecko API
           </a>
+          . Verdicts and derived numbers are Buyback Pace calculations, not CoinGecko fields.
         </p>
       </footer>
     </main>
@@ -907,6 +965,7 @@ function CaseFile({
   basis,
   sourceLabel,
   capturedAt,
+  hypothetical,
 }: {
   assessment: Assessment | null;
   input: ProposalInput | null;
@@ -914,6 +973,7 @@ function CaseFile({
   basis: VolumeBasis;
   sourceLabel: string;
   capturedAt: string;
+  hypothetical: boolean;
 }) {
   const needed = a?.minimumDaysNeeded ?? null;
   const promised = input?.durationDays ?? null;
@@ -922,11 +982,13 @@ function CaseFile({
   const values = daily.map((d) => d.volumeUsd).filter((v): v is number => v !== null && Number.isFinite(v));
   const max = values.length ? Math.max(...values) : 0;
   const basisVolume = a?.basisDailyVolumeUsd ?? null;
+  const priceBlocked = a?.priceScreen?.snapshotWithinCap === false;
+  const volumeFits = difference !== null && difference <= 0 && !priceBlocked;
 
   return (
-    <aside className={difference !== null && difference <= 0 ? "case-file case-fits" : "case-file"} aria-label={`Case file for ${symbol} on the ${BASIS_LABEL[basis].toLowerCase()} basis`}>
+    <aside className={volumeFits ? "case-file case-fits" : "case-file"} aria-label={`Case file for ${symbol} on the ${BASIS_LABEL[basis].toLowerCase()} basis`}>
       <div className="case-head">
-        <span>Case file</span>
+        <span>{hypothetical ? "Hypothetical case" : "Case file"}</span>
         <span className="case-token">{symbol}</span>
         <span>{BASIS_LABEL[basis]} basis</span>
       </div>
@@ -943,12 +1005,14 @@ function CaseFile({
           <span className="case-unit">days</span>
         </div>
       </div>
-      <p className={difference !== null && difference <= 0 ? "case-difference fits" : "case-difference"}>
-        {difference === null
-          ? "Fix the terms to reopen the case"
-          : difference > 0
-            ? `+${int(difference)} days past the deadline`
-            : `${int(-difference)} days to spare — on this basis`}
+      <p className={volumeFits ? "case-difference fits" : "case-difference"}>
+        {priceBlocked
+          ? "Captured price above the max price"
+          : difference === null
+            ? "Fix the terms to reopen the case"
+            : difference > 0
+              ? `+${int(difference)} days past the deadline`
+              : `${int(-difference)} days to spare — on this basis`}
       </p>
       {daily.length && max > 0 ? (
         <figure className="fingerprint">
@@ -1010,6 +1074,7 @@ function Timeline({
   const w = (n: number) => `${Math.min(100, (n / scale) * 100)}%`;
   const over = Math.ceil(needed) - input.durationDays;
   const fits = over <= 0;
+  const priceBlocked = a.priceScreen?.snapshotWithinCap === false;
 
   return (
     <div className="timeline">
@@ -1030,7 +1095,7 @@ function Timeline({
       </div>
       <p className={fits ? "timeline-note note-fits" : "timeline-note note-over"}>
         {fits
-          ? `Volume-wise, the budget fits inside the deadline at a ${pct(input.participationCapPct, input.participationCapPct % 1 ? 2 : 0)} cap, with ${int(-over)} days to spare — on this basis.`
+          ? `Volume-wise, the budget fits inside the deadline at a ${pct(input.participationCapPct, input.participationCapPct % 1 ? 2 : 0)} cap, with ${int(-over)} days to spare — on this basis.${priceBlocked ? " The captured price was still above the max price, so the proposal is inconsistent." : ""}`
           : `${int(over)} days past the deadline. Something has to give: the budget, the deadline, or the cap.`}
       </p>
     </div>
@@ -1055,19 +1120,19 @@ function Sensitivity({
     <section className="panel sensitivity">
       <div className="panel-head">
         <h2>One proposal, three answers</h2>
-        <p>Same token, same cap, same deadline</p>
+        <p>Volume only · same token, cap and deadline</p>
       </div>
       {gap !== null && gap > 0 ? (
         <p className="gap-line">
-          The mean lets this proposal claim <strong>{usdCompact(gap)} more</strong> than the stress basis.
-          Which day counts as normal is the whole argument.
+          The mean scenario allows <strong>{usdCompact(gap)} more</strong> than the stress scenario.
+          How much rests on spike days repeating is the whole argument.
         </p>
       ) : null}
       <div className="sensitivity-grid">
         {BASES.map((b) => {
           const s = a.sensitivity.find((x) => x.basis === b);
           const selected = input.basis === b;
-          const fits = s?.maxBudgetUsd != null ? s.maxBudgetUsd >= input.budgetUsd : null;
+          const fits = s?.maxBudgetUsd != null ? budgetFitsCapacity(input.budgetUsd, s.maxBudgetUsd) : null;
           return (
             <article key={b} className={selected ? "basis-card selected" : "basis-card"}>
               <h3>
@@ -1099,7 +1164,7 @@ function Sensitivity({
                 </div>
               </dl>
               <p className={fits === null ? "basis-fit" : fits ? "basis-fit fits" : "basis-fit over"}>
-                {fits === null ? "Not enough data" : fits ? "Budget fits" : "Budget does not fit"}
+                {fits === null ? "Not enough data" : fits ? "Volume budget fits" : "Volume budget does not fit"}
               </p>
               {!selected ? (
                 <button type="button" className="text-button" onClick={() => onBasis(b)}>
